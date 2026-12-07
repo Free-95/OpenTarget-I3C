@@ -304,7 +304,11 @@ async def test_ibi_trigger_via_spi(dut):
     dut.u_i3c_core.u_protocol_fsm.dyn_addr_vld_o.value = 1
     await ClockCycles(dut.clk_i, 5)
 
-    # Initialize the background StrobeMonitor to catch the IRQ pulse
+    # Interrupt registers (INT_STATUS 0x30 W1C, INT_ENABLE 0x34): enable only IBI_DONE (bit 3)
+    await spi.write_reg(0x34, 1 << 3)
+    assert dut.irq_o.value == 0, "irq_o must be low before any IBI has completed"
+
+    # Initialize the background StrobeMonitor to catch the IRQ
     irq_mon = StrobeMonitor(dut, "irq_o", dut.clk_i)
     
     # SPI configures IBI Control Register (0x28):
@@ -332,6 +336,16 @@ async def test_ibi_trigger_via_spi(dut):
     await ClockCycles(dut.clk_i, 10)
     irq_mon.stop()
     assert irq_mon.seen, "IRQ output failed to assert upon IBI completion"
+
+    # irq_o is a level: it must still be high, INT_STATUS must show IBI_DONE, W1C must drop it
+    assert dut.irq_o.value == 1, "irq_o should stay high until the status bit is cleared"
+    status = await spi.read_reg(0x30)
+    assert status & (1 << 3), f"INT_STATUS.IBI_DONE not set: {hex(status)}"
+    await spi.write_reg(0x30, 1 << 3)
+    await ClockCycles(dut.clk_i, 5)
+    status = await spi.read_reg(0x30)
+    assert not (status & (1 << 3)), "INT_STATUS.IBI_DONE did not clear on W1C"
+    assert dut.irq_o.value == 0, "irq_o did not drop after clearing IBI_DONE"
     
 #    # Wait for completion interrupt to propagate
 #    await with_timeout(RisingEdge(dut.irq_o), 50, "us")
