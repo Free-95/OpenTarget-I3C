@@ -41,7 +41,14 @@ module tb_mac_cluster #(
     // CCC Side-Effects Boundary
     input                      get_data_pending_i,
     output                     enec_valid_o,
-    output [7:0]               enec_mask_o
+    output [7:0]               enec_mask_o,
+
+    // Dynamic Address Assignment observability
+    output [6:0]               dyn_addr_o,
+    output                     dyn_addr_vld_o,
+    output                     daa_done_o,
+    output                     tx_underrun_o,
+    output                     hdr_entry_o
 );
 
     wire scl_sync, sda_sync, start_det, stop_det, bus_free, bus_avail, bus_idle;
@@ -49,6 +56,7 @@ module tb_mac_cluster #(
     wire [7:0] ccc_tx_byte;
     wire ibi_grant, ibi_ack, ibi_nack, ibi_byte_req, hj_req, ibi_req, ibi_tx_last, ibi_pending, hj_pending;
     wire [7:0] ibi_tx_byte;
+    wire rstdaa_valid, entdaa_valid;
 
     i3c_bus_det #(
         .CYCLES_BUS_FREE(25), .CYCLES_BUS_AVAIL(50), .CYCLES_BUS_IDLE(10000), .TIMER_WIDTH(16)
@@ -64,13 +72,16 @@ module tb_mac_cluster #(
         .tx_en_o(tx_en_o), .tx_data_o(tx_data_o), .tx_mode_pp_o(tx_mode_pp_o),
         .static_addr_i(static_addr_i), .static_addr_vld_i(static_addr_vld_i),
         .core_ctrl_i(core_ctrl_i), .core_status_o(core_status_o),
-        .dyn_addr_o(), .dyn_addr_vld_o(),
+        .dyn_addr_o(dyn_addr_o), .dyn_addr_vld_o(dyn_addr_vld_o),
         .tx_data_i(tx_data_i), .tx_req_o(tx_req_o), .rx_data_o(rx_data_o), .rx_valid_o(rx_valid_o),
         .ccc_tx_byte_i(ccc_tx_byte), .ccc_tx_last_i(ccc_tx_last), .ccc_nack_req_i(ccc_nack_req),
         .ccc_cmd_phase_o(ccc_cmd_phase), .ccc_broadcast_o(ccc_broadcast), .ccc_byte_valid_o(ccc_byte_valid),
         .ccc_rnw_o(ccc_rnw), .ccc_tx_req_o(ccc_tx_req),
         .ibi_req_i(ibi_pending), .hj_req_i(hj_pending), .ibi_tx_byte_i(ibi_tx_byte), .ibi_tx_last_i(ibi_tx_last),
-        .ibi_fsm_grant_o(ibi_grant), .ibi_fsm_ack_o(ibi_ack), .ibi_fsm_nack_o(ibi_nack), .ibi_fsm_byte_req_o(ibi_byte_req)
+        .ibi_fsm_grant_o(ibi_grant), .ibi_fsm_ack_o(ibi_ack), .ibi_fsm_nack_o(ibi_nack), .ibi_fsm_byte_req_o(ibi_byte_req),
+        .entdaa_valid_i(entdaa_valid), .rstdaa_i(rstdaa_valid),
+        .daa_id_i({48'h0123_4567_89AB, 8'h11, 8'h22}), .daa_done_o(daa_done_o),
+        .tx_underrun_o(tx_underrun_o), .hdr_entry_o(hdr_entry_o)
     );
 
     i3c_ccc_decoder u_ccc (
@@ -80,13 +91,14 @@ module tb_mac_cluster #(
         .pid_i(48'h0123_4567_89AB), .bcr_i(8'h11), .dcr_i(8'h22), .status_i(8'h33), .mxds_i(8'h44),
         .get_data_pending_i(get_data_pending_i),
         .enec_valid_o(enec_valid_o), .enec_mask_o(enec_mask_o),
+        .rstdaa_valid_o(rstdaa_valid), .entdaa_valid_o(entdaa_valid),
         .tx_byte_o(ccc_tx_byte), .tx_last_o(ccc_tx_last), .nack_req_o(ccc_nack_req)
     );
 
     i3c_ibi_hj_ctrl #(.NUM_IBI_SRC(NUM_IBI_SRC)) u_ibi (
         .clk_i(clk_i), .rst_ni(rst_ni),
         .bus_free_i(bus_free), .bus_available_i(bus_avail), .bus_idle_i(bus_idle),
-        .da_assigned_i(da_assigned_i), .ibi_enabled_i(1'b1), .hj_enabled_i(1'b1),
+        .da_assigned_i(da_assigned_i | dyn_addr_vld_o), .ibi_enabled_i(1'b1), .hj_enabled_i(1'b1),
         .ibi_req_i(ibi_req_i), .ibi_is_prn_i(ibi_is_prn_i), .ibi_has_payload_i(ibi_has_payload_i),
         .ibi_mdb_i(ibi_mdb_i), .ibi_payload_i(ibi_payload_i),
         .fsm_grant_i(ibi_grant), .fsm_ack_i(ibi_ack), .fsm_nack_i(ibi_nack), .fsm_byte_req_i(ibi_byte_req),

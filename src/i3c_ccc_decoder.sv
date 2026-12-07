@@ -37,6 +37,7 @@ module i3c_ccc_decoder (
     output reg        disec_valid_o,
     output reg [7:0]  disec_mask_o,
     output reg        rstdaa_valid_o,
+    output reg        entdaa_valid_o,   // ENTDAA (0x07) broadcast CCC received
     output reg        rstact_valid_o,
     output reg [7:0]  rstact_data_o,
     output reg        setmwl_valid_o,
@@ -63,6 +64,7 @@ module i3c_ccc_decoder (
     //-------------------------------------------------------------------
     localparam [7:0] CCC_ENEC      = 8'h00, // Broadcast: Enable Events
                      CCC_DISEC     = 8'h01, // Broadcast: Disable Events
+                     CCC_ENTDAA    = 8'h07, // Broadcast: Enter Dynamic Address Assignment
                      CCC_RSTDAA    = 8'h06, // Broadcast: Reset Dynamic Address Assignment
                      CCC_SETMWL_B  = 8'h09, // Broadcast: Set Max Write Length
                      CCC_SETMRL_B  = 8'h0A, // Broadcast: Set Max Read Length
@@ -112,6 +114,7 @@ module i3c_ccc_decoder (
     assign is_known_broadcast = (opcode == CCC_ENEC)      ||
                                 (opcode == CCC_DISEC)     ||
                                 (opcode == CCC_RSTDAA)    ||
+                                (opcode == CCC_ENTDAA)    ||
                                 (opcode == CCC_SETMWL_B)  ||
                                 (opcode == CCC_SETMRL_B)  ||
                                 (opcode == CCC_RSTACT_B);
@@ -146,6 +149,7 @@ module i3c_ccc_decoder (
             disec_valid_o      <= 1'b0;
             disec_mask_o       <= 8'h00;
             rstdaa_valid_o     <= 1'b0;
+            entdaa_valid_o     <= 1'b0;
             rstact_valid_o     <= 1'b0;
             rstact_data_o      <= 8'h00;
             setmwl_valid_o     <= 1'b0;
@@ -166,6 +170,7 @@ module i3c_ccc_decoder (
             enec_valid_o       <= 1'b0;
             disec_valid_o      <= 1'b0;
             rstdaa_valid_o     <= 1'b0;
+            entdaa_valid_o     <= 1'b0;
             rstact_valid_o     <= 1'b0;
             setmwl_valid_o     <= 1'b0;
             setmrl_valid_o     <= 1'b0;
@@ -214,6 +219,11 @@ module i3c_ccc_decoder (
                             end else if (opcode == CCC_RSTDAA) begin
                                 // RSTDAA requires no payload
                                 rstdaa_valid_o <= 1'b1;
+                                ccc_active_o   <= 1'b0;
+                                state          <= IDLE;
+                            end else if (opcode == CCC_ENTDAA) begin
+                                // ENTDAA has no payload; the FSM runs the DAA loop itself
+                                entdaa_valid_o <= 1'b1;
                                 ccc_active_o   <= 1'b0;
                                 state          <= IDLE;
                             end else begin

@@ -735,3 +735,566 @@ async def test_tx_fifo_full(dut):
     await ClockCycles(dut.host_clk_i, 2)
 
     assert dut.host_tx_full_o.value == 1, "host_tx_full_o failed to assert once the TX FIFO reached capacity"
+
+
+# ==============================================================================
+# INTERRUPT REGISTERS + ENTDAA, END-TO-END THROUGH THE TOP LEVEL
+#
+# Every test below drives real stimulus on the I3C pads / host ports and checks
+# INT_STATUS through APB. Each check uses a *required* mask and an *allowed*
+# mask: any bit outside both fails the test, which is what catches a dropped
+# or swapped wire in the 12-bit irq_evt vector in opentarget_i3c_top.sv.
+# ==============================================================================
+REG_INT_STATUS = 0x30
+REG_INT_ENABLE = 0x34
+
+EVT_RX_BYTE    = 1 << 0   # private write byte pushed to RX FIFO
+EVT_RX_OVF     = 1 << 1   # RX FIFO overflow (byte dropped)
+EVT_TX_UNDER   = 1 << 2   # private read with empty TX FIFO
+EVT_IBI_DONE   = 1 << 3   # IBI fully sent and ACKed
+EVT_IBI_LOST   = 1 << 4   # IBI / HJ NACKed or arbitration lost
+EVT_DAA_DONE   = 1 << 5   # ENTDAA: dynamic address assigned
+EVT_RSTDAA     = 1 << 6   # RSTDAA: dynamic address cleared
+EVT_ENEC_DISEC = 1 << 7   # ENEC/DISEC applied
+EVT_STOP       = 1 << 8   # STOP condition
+EVT_HDR        = 1 << 9   # HDR entry seen
+EVT_CCC_UNREC  = 1 << 10  # unsupported CCC received
+EVT_CCC_RETRY  = 1 << 11  # GET CCC answered with data still pending
+EVT_ALL        = (1 << 12) - 1
+
+# {PID, BCR, DCR} for the default opentarget_i3c_top parameters
+DEFAULT_DAA_ID = (0x001122334455 << 16) | (0x03 << 8) | 0x4B
+
+
+async def clear_irq_status(apb):
+    await apb.write_reg(REG_INT_STATUS, EVT_ALL)
+    rd, _ = await apb.read_reg(REG_INT_STATUS)
+    assert rd == 0, f"INT_STATUS did not clear: {hex(rd)}"
+
+
+async def read_irq_status(dut, apb):
+    await ClockCycles(dut.clk_i, 4)  # let the last 1-cycle strobe land in INT_STATUS
+    rd, err = await apb.read_reg(REG_INT_STATUS)
+    assert err == 0, "INT_STATUS read returned PSLVERR"
+    return rd
+
+
+def check_events(status, required, allowed=0, what=""):
+    assert (status & required) == required, \
+        f"{what}: missing event bits {hex(required & ~status)} (INT_STATUS={hex(status)})"
+    extra = status & ~(required | allowed) & EVT_ALL
+    assert extra == 0, \
+        f"{what}: unexpected event bits {hex(extra)} set (INT_STATUS={hex(status)}); " \
+        f"possible wrong/swapped wire in irq_evt"
+
+
+def daa_byte(da, bad_parity=False):
+    """{DA[6:0], odd-parity bit}: the 8 transmitted bits contain an odd number of 1s."""
+    par = 1 - (bin(da).count("1") & 1)
+    if bad_parity:
+        par ^= 1
+    return (da << 1) | par
+
+
+async def pad_daa_id_phase(dut, i3c, other_ids=()):
+    """ENTDAA 64-bit ID phase on the real pads. The bus is the wired-AND of the
+    DUT (sda_pad_oe/sda_pad_o) and any simulated other targets. Returns the
+    64-bit value seen on the bus, MSB first."""
+    others = [{'id': i, 'active': True} for i in other_ids]
+    bus = 0
+    for n in range(63, -1, -1):
+        await Timer(250, unit="ns")  # PHY glitch filter + CDC sync + FSM reaction
+        t_sda = await i3c._get_target_sda()
+        o_low = any(o['active'] and not ((o['id'] >> n) & 1) for o in others)
+        actual = 0 if (t_sda == 0 or o_low) else 1
+        dut.sda_pad_i.value = actual
+        for o in others:
+            if o['active'] and ((o['id'] >> n) & 1) and actual == 0:
+                o['active'] = False
+        bus = (bus << 1) | actual
+        await Timer(i3c.half_period - 250, unit="ns")
+        dut.scl_pad_i.value = 1
+        await i3c.delay()
+        dut.scl_pad_i.value = 0
+    await i3c.delay()  # hold time after the last ID bit
+    return bus
+
+
+async def pad_send_ccc_broadcast(i3c, opcode, data=None):
+    """START, 7E/W, CCC opcode (+ optional single data byte), no STOP."""
+    await i3c.start()
+    await i3c.write_byte(0x7E << 1)
+    ack = await i3c.read_bit()
+    assert ack == 0, "Target must ACK 7E/W"
+    await i3c.write_byte(opcode)
+    await i3c.write_bit(0)
+    if data is not None:
+        await i3c.write_byte(data)
+        await i3c.write_bit(0)
+
+
+async def pad_daa_round_header(i3c):
+    """Sr + 7E/R. Returns the ACK bit (0 = at least one target participates)."""
+    await i3c.repeated_start()
+    await i3c.write_byte((0x7E << 1) | 1)
+    return await i3c.read_bit()
+
+
+async def pad_entdaa_assign(dut, i3c, da):
+    """Full ENTDAA for the DUT as the only unassigned target, then STOP."""
+    await pad_send_ccc_broadcast(i3c, 0x07)
+    assert await pad_daa_round_header(i3c) == 0, "unassigned target must ACK 7E/R"
+    bus = await pad_daa_id_phase(dut, i3c)
+    assert bus == DEFAULT_DAA_ID, f"ID on the bus {hex(bus)} != {hex(DEFAULT_DAA_ID)}"
+    await i3c.write_byte(daa_byte(da))
+    assert await i3c.read_bit() == 0, "target must ACK a correctly-paritied DA"
+    await i3c.stop()
+    await ClockCycles(dut.clk_i, 5)
+
+
+# ------------------------------------------------------------------------------
+# ENTDAA / RSTDAA through the real PHY, top-level wiring and APB visibility
+# ------------------------------------------------------------------------------
+@cocotb.test()
+async def test_top_entdaa_assigns_address_and_sets_daa_done_irq(dut):
+    """ENTDAA over the pads assigns the DA; INT_STATUS[5] (and nothing else but
+    STOP) sets; DYN_ADDR reads back the new address over APB."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 0, "DYN_ADDR must report 'not valid' before ENTDAA"
+
+    await clear_irq_status(apb)
+    await pad_entdaa_assign(dut, i3c, 0x2C)
+
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_DAA_DONE | EVT_STOP, what="ENTDAA")
+
+    rd, err = await apb.read_reg(REG_DYN_ADDR)
+    assert err == 0
+    assert (rd >> 31) == 1 and (rd & 0x7F) == 0x2C, f"DYN_ADDR readback wrong: {hex(rd)}"
+
+    # The new DA is a valid private-write address and the byte reaches the host FIFO
+    await i3c.start()
+    await i3c.write_byte(0x2C << 1)
+    assert await i3c.read_bit() == 0, "target must ACK its new dynamic address"
+    await i3c.write_byte(0xC7)
+    await i3c.write_bit(0)
+    await i3c.stop()
+    await ClockCycles(dut.host_clk_i, 5)
+    assert dut.host_rx_empty_o.value == 0 and dut.host_rx_data_o.value == 0xC7, \
+        "private write to the new dynamic address did not reach the RX FIFO"
+
+
+@cocotb.test()
+async def test_top_rstdaa_clears_address_and_sets_rstdaa_irq(dut):
+    """RSTDAA sets INT_STATUS[6] and clears the DA; DAA done [5] must NOT set."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+
+    await pad_entdaa_assign(dut, i3c, 0x2C)
+    await clear_irq_status(apb)
+
+    await pad_send_ccc_broadcast(i3c, 0x06)  # RSTDAA
+    await i3c.stop()
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_RSTDAA | EVT_STOP, what="RSTDAA")
+
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 0, f"DYN_ADDR still valid after RSTDAA: {hex(rd)}"
+
+    # ...and the target can be re-assigned afterwards
+    await clear_irq_status(apb)
+    await pad_entdaa_assign(dut, i3c, 0x33)
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_DAA_DONE | EVT_STOP, what="re-ENTDAA after RSTDAA")
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 1 and (rd & 0x7F) == 0x33
+
+
+@cocotb.test()
+async def test_top_entdaa_lose_then_win_irq_only_on_win(dut):
+    """Losing ID arbitration must not raise DAA done; winning the next round does."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+    other = 0x0000112233445500 | 0x4B   # numerically lower than the DUT's ID
+    assert other < DEFAULT_DAA_ID
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x07)
+    assert await pad_daa_round_header(i3c) == 0
+    bus = await pad_daa_id_phase(dut, i3c, other_ids=[other])
+    assert bus == other, f"wired-AND result {hex(bus)} should equal the lower ID {hex(other)}"
+    assert dut.sda_pad_oe.value == 0, "DUT must release SDA after losing arbitration"
+
+    await i3c.write_byte(daa_byte(0x10))        # DA for the *other* target
+    assert await i3c.read_bit() == 1, "losing target must not ACK the other target's DA"
+    status = await read_irq_status(dut, apb)
+    check_events(status, 0, what="after losing ENTDAA round")
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 0, "DUT got a DA despite losing arbitration"
+
+    assert await pad_daa_round_header(i3c) == 0, "loser must re-enter on the next Sr"
+    bus = await pad_daa_id_phase(dut, i3c)
+    assert bus == DEFAULT_DAA_ID
+    await i3c.write_byte(daa_byte(0x2D))
+    assert await i3c.read_bit() == 0
+    await i3c.stop()
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_DAA_DONE | EVT_STOP, what="winning ENTDAA round")
+
+
+@cocotb.test()
+async def test_top_entdaa_bad_parity_no_irq_no_address(dut):
+    """Bad parity: no ACK, no DA, and no DAA-done interrupt."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x07)
+    assert await pad_daa_round_header(i3c) == 0
+    assert await pad_daa_id_phase(dut, i3c) == DEFAULT_DAA_ID
+    await i3c.write_byte(daa_byte(0x2C, bad_parity=True))
+    assert await i3c.read_bit() == 1, "target must not ACK an address with bad parity"
+    await i3c.stop()
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_STOP, what="ENTDAA bad parity")
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 0, "DA latched despite a parity error"
+
+
+@cocotb.test()
+async def test_top_hot_join_then_entdaa(dut):
+    """Real-world address bring-up: no DA -> bus idle -> Hot-Join request is
+    ACKed -> Controller runs ENTDAA -> DA assigned -> Hot-Join stops being
+    requested and the address works for private traffic."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+    await clear_irq_status(apb)
+
+    # Real STOP first so the bus_timer backdoor is not overridden (see test_end_to_end_hot_join)
+    await i3c.start()
+    await i3c.stop()
+    dut.u_bus_det.bus_timer.value = 9998
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.u_ibi_hj_ctrl.hj_pending_o.value == 1, "hj_pending_o did not assert at bus idle"
+
+    hj_task = cocotb.start_soon(with_timeout(RisingEdge(dut.u_ibi_hj_ctrl.hj_req_o), 20, "us"))
+    await i3c.start()
+    await i3c.execute_arbitration(0x7E << 1)   # target wins with 7'h02
+    await i3c.write_bit(0)                     # Controller ACKs the Hot-Join
+    await i3c.stop()
+    await hj_task
+    await ClockCycles(dut.clk_i, 5)
+
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_STOP, what="after Hot-Join ACK (no DA yet)")
+    assert dut.u_protocol_fsm.state.value == 0, "FSM not idle after Hot-Join"
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 0, "DA must not exist before ENTDAA"
+
+    # Controller reacts to the Hot-Join with ENTDAA
+    await clear_irq_status(apb)
+    await pad_entdaa_assign(dut, i3c, 0x2A)
+
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_DAA_DONE | EVT_STOP, what="ENTDAA after Hot-Join")
+    rd, _ = await apb.read_reg(REG_DYN_ADDR)
+    assert (rd >> 31) == 1 and (rd & 0x7F) == 0x2A, f"DYN_ADDR wrong after HJ->ENTDAA: {hex(rd)}"
+    assert dut.u_ibi_hj_ctrl.hj_pending_o.value == 0, "Hot-Join still pending after a DA was assigned"
+
+    # Address works: private write lands in the RX FIFO
+    await i3c.start()
+    await i3c.write_byte(0x2A << 1)
+    assert await i3c.read_bit() == 0
+    await i3c.write_byte(0x5E)
+    await i3c.write_bit(0)
+    await i3c.stop()
+    await ClockCycles(dut.host_clk_i, 5)
+    assert dut.host_rx_empty_o.value == 0 and dut.host_rx_data_o.value == 0x5E
+
+
+# ------------------------------------------------------------------------------
+# irq_o pin behaviour (level, masked, W1C) with real events
+# ------------------------------------------------------------------------------
+@cocotb.test()
+async def test_top_irq_pin_masked_level_and_w1c(dut):
+    """irq_o follows INT_STATUS & INT_ENABLE with real events: a masked event
+    never raises it, an enabled one holds it high until W1C."""
+    await init_system(dut, assign_da=False)
+    i3c = I3cMasterBfm(dut)
+    apb = ApbMasterBfm(dut)
+
+    assert dut.irq_o.value == 0, "irq_o must be low out of reset"
+    await apb.write_reg(REG_INT_ENABLE, EVT_DAA_DONE)   # only DAA done is enabled
+
+    # Masked events (STOP, RSTDAA) must not raise irq_o
+    await pad_send_ccc_broadcast(i3c, 0x06)
+    await i3c.stop()
+    await ClockCycles(dut.clk_i, 6)
+    assert dut.irq_o.value == 0, "masked events (RSTDAA/STOP) raised irq_o"
+    status = await read_irq_status(dut, apb)
+    check_events(status, EVT_RSTDAA | EVT_STOP, what="masked events still latch in INT_STATUS")
+
+    # Enabled event raises irq_o and holds it
+    await pad_entdaa_assign(dut, i3c, 0x2C)
+    await ClockCycles(dut.clk_i, 6)
+    assert dut.irq_o.value == 1, "enabled DAA-done event did not raise irq_o"
+    await ClockCycles(dut.clk_i, 20)
+    assert dut.irq_o.value == 1, "irq_o must be a level, not a pulse"
+
+    # Clearing only the *other* bits must not drop it; clearing the enabled bit does
+    await apb.write_reg(REG_INT_STATUS, EVT_RSTDAA | EVT_STOP)
+    await ClockCycles(dut.clk_i, 4)
+    assert dut.irq_o.value == 1, "clearing unrelated bits dropped irq_o"
+    await apb.write_reg(REG_INT_STATUS, EVT_DAA_DONE)
+    await ClockCycles(dut.clk_i, 4)
+    assert dut.irq_o.value == 0, "irq_o did not drop after W1C of the enabled bit"
+
+
+# ------------------------------------------------------------------------------
+# One test per remaining event bit: real stimulus -> exact INT_STATUS bits
+# ------------------------------------------------------------------------------
+@cocotb.test()
+async def test_irq_evt_rx_byte(dut):
+    """INT_STATUS[0]: each private-write byte pushed to the RX FIFO."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+    await clear_irq_status(apb)
+
+    await i3c.start()
+    await i3c.write_byte(0x5A << 1)
+    assert await i3c.read_bit() == 0
+    await i3c.write_byte(0xA1)
+    await i3c.write_bit(0)
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_RX_BYTE | EVT_STOP, what="private write")
+
+
+@cocotb.test()
+async def test_irq_evt_rx_overflow(dut):
+    """INT_STATUS[1]: only when a byte arrives with the 16-entry RX FIFO full."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+
+    async def write_one(n):
+        await i3c.start()
+        await i3c.write_byte(0x5A << 1)
+        assert await i3c.read_bit() == 0
+        await i3c.write_byte(n & 0xFF)
+        await i3c.write_bit(0)
+        await i3c.stop()
+        await ClockCycles(dut.clk_i, 3)
+
+    await clear_irq_status(apb)
+    for n in range(8):                       # well below capacity
+        await write_one(n)
+    check_events(await read_irq_status(dut, apb), EVT_RX_BYTE | EVT_STOP,
+                 what="8 bytes into a 16-deep FIFO (no overflow yet)")
+
+    for n in range(8, 16):                   # fill to exactly capacity
+        await write_one(n)
+    await clear_irq_status(apb)
+    await write_one(0x99)                    # 17th byte: dropped
+    check_events(await read_irq_status(dut, apb), EVT_RX_BYTE | EVT_RX_OVF | EVT_STOP,
+                 what="byte written to a full RX FIFO")
+
+
+@cocotb.test()
+async def test_irq_evt_tx_underrun(dut):
+    """INT_STATUS[2]: private read when the TX FIFO has nothing to send, and NOT
+    while the FIFO still holds data for the next byte.
+
+    Note: the FSM fetches the next byte right after each T-bit, so a read that
+    drains the FIFO exactly (Controller stops after the last byte) also raises
+    this event at that point. This test therefore only pins the two
+    unambiguous cases: empty at the first byte, and data still available."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+
+    # Empty FIFO at the first byte of a read: underrun
+    await clear_irq_status(apb)
+    await i3c.start()
+    await i3c.write_byte((0x5A << 1) | 1)
+    await i3c.read_bit()
+    await i3c.read_byte()
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_TX_UNDER | EVT_STOP,
+                 what="private read with empty TX FIFO")
+
+    # Two bytes queued, Controller reads one and stops: the next byte is still
+    # available, so no underrun
+    for val in (0xA5, 0xB6):
+        dut.host_tx_data_i.value = val
+        dut.host_tx_wr_en_i.value = 1
+        await RisingEdge(dut.host_clk_i)
+    dut.host_tx_wr_en_i.value = 0
+    await ClockCycles(dut.clk_i, 6)
+    await clear_irq_status(apb)
+    await i3c.start()
+    await i3c.write_byte((0x5A << 1) | 1)
+    await i3c.read_bit()
+    got = await i3c.read_byte()
+    await i3c.read_bit()                     # T-bit
+    await i3c.stop()
+    assert got == 0xA5, f"read returned {hex(got)}, expected 0xA5"
+    check_events(await read_irq_status(dut, apb), EVT_STOP,
+                 what="private read with more data still queued")
+
+
+@cocotb.test()
+async def test_irq_evt_ibi_done_vs_arb_lost(dut):
+    """INT_STATUS[3] on IBI success, INT_STATUS[4] on IBI arbitration loss, never both."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+
+    # --- loss: Controller drives a lower address
+    dut.host_ibi_req_i.value = 1
+    dut.host_ibi_mdb_i.value = 0x99
+    await ClockCycles(dut.clk_i, 5)
+    await clear_irq_status(apb)
+    await i3c.start()
+    await i3c.execute_arbitration(0x08 << 1)
+    await i3c.write_bit(0)
+    await i3c.stop()
+    dut.host_ibi_req_i.value = 0
+    check_events(await read_irq_status(dut, apb), EVT_IBI_LOST | EVT_STOP, what="IBI arbitration loss")
+
+    # --- win: full MDB + payload
+    await ClockCycles(dut.clk_i, 10)
+    dut.host_ibi_req_i.value = 1
+    dut.host_ibi_has_payload_i.value = 1
+    dut.host_ibi_mdb_i.value = 0x77
+    dut.host_ibi_payload_i.value = 0x88
+    await ClockCycles(dut.clk_i, 5)
+    await clear_irq_status(apb)
+    await i3c.start()
+    await i3c.execute_arbitration(0x7E << 1)
+    await i3c.write_bit(0)
+    await i3c.read_byte(); await i3c.read_bit()
+    await i3c.read_byte(); await i3c.read_bit()
+    await i3c.stop()
+    dut.host_ibi_req_i.value = 0
+    check_events(await read_irq_status(dut, apb), EVT_IBI_DONE | EVT_STOP, what="IBI success")
+
+
+@cocotb.test()
+async def test_irq_evt_enec_disec(dut):
+    """INT_STATUS[7]: both ENEC and DISEC."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x01, 0x09)   # DISEC
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_ENEC_DISEC | EVT_STOP, what="DISEC")
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x00, 0x09)   # ENEC
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_ENEC_DISEC | EVT_STOP, what="ENEC")
+
+
+@cocotb.test()
+async def test_irq_evt_stop(dut):
+    """INT_STATUS[8]: set by STOP only, not by START."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+
+    await clear_irq_status(apb)
+    await i3c.start()
+    check_events(await read_irq_status(dut, apb), 0, what="after START, before STOP")
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_STOP, what="after STOP")
+
+
+@cocotb.test()
+async def test_irq_evt_hdr_entry(dut):
+    """INT_STATUS[9]: 7E/R outside an ENTDAA sequence is an HDR entry."""
+    await init_system(dut, assign_da=False)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+
+    await clear_irq_status(apb)
+    await i3c.start()
+    await i3c.write_byte((0x7E << 1) | 1)
+    await i3c.read_bit()
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_HDR | EVT_STOP, what="7E/R without ENTDAA")
+
+
+@cocotb.test()
+async def test_irq_evt_ccc_unrecognized(dut):
+    """INT_STATUS[10]: unsupported broadcast CCC; a supported one must not set it."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x09, 0x10)   # SETMWL: supported
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_STOP, what="supported CCC (SETMWL)")
+
+    await clear_irq_status(apb)
+    await pad_send_ccc_broadcast(i3c, 0x20)         # not implemented by the decoder
+    await i3c.stop()
+    check_events(await read_irq_status(dut, apb), EVT_CCC_UNREC | EVT_STOP, what="unsupported CCC 0x20")
+
+
+async def getstatus_attempts(dut, i3c, release_pending_before_retry):
+    """Repo retry model (see test_mac_cluster.test_ccc_direct_retry_model):
+    attempt 1 is NACKed -> STOP -> Controller resends the whole GETSTATUS CCC."""
+    dut.host_status_i.value = 0x22
+    dut.host_get_data_pend_i.value = 1
+    await pad_send_ccc_broadcast(i3c, 0x90)
+    await i3c.repeated_start()
+    await i3c.write_byte((0x5A << 1) | 1)
+    assert await i3c.read_bit() == 1, "first attempt must be NACKed (data pending)"
+    await i3c.stop()
+    await ClockCycles(dut.clk_i, 10)
+    if release_pending_before_retry:
+        dut.host_get_data_pend_i.value = 0
+
+    await pad_send_ccc_broadcast(i3c, 0x90)
+    await i3c.repeated_start()
+    await i3c.write_byte((0x5A << 1) | 1)
+    assert await i3c.read_bit() == 0, "retry must be ACKed"
+    val = await i3c.read_byte()
+    await i3c.read_bit()
+    await i3c.stop()
+    dut.host_get_data_pend_i.value = 0
+    return val
+
+
+@cocotb.test()
+async def test_irq_evt_ccc_retry_not_exhausted_when_data_ready(dut):
+    """INT_STATUS[11] must stay clear when the retry finds the data ready."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+
+    await clear_irq_status(apb)
+    assert await getstatus_attempts(dut, i3c, release_pending_before_retry=True) == 0x22
+    check_events(await read_irq_status(dut, apb), EVT_STOP, what="retry finds data ready")
+
+
+@cocotb.test()
+async def test_irq_evt_ccc_retry_exhausted(dut):
+    """INT_STATUS[11]: the retry still finds the data pending, so the target must
+    answer anyway and flags it."""
+    await init_system(dut)
+    i3c, apb = I3cMasterBfm(dut), ApbMasterBfm(dut)
+    await apb.write_reg(REG_STATIC_ADDR, 0x8000005A)
+
+    await clear_irq_status(apb)
+    await getstatus_attempts(dut, i3c, release_pending_before_retry=False)
+    check_events(await read_irq_status(dut, apb), EVT_CCC_RETRY | EVT_STOP,
+                 what="retry with data still pending")

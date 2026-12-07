@@ -12,6 +12,10 @@ REG_DYN_ADDR    = 0x0C
 REG_PID_LO      = 0x10
 REG_PID_HI      = 0x14
 REG_BCR_DCR     = 0x18
+REG_INT_STATUS  = 0x30
+REG_INT_ENABLE  = 0x34
+NUM_IRQ_EVT     = 12
+IRQ_MASK        = (1 << NUM_IRQ_EVT) - 1
 
 # Default Parameter Values 
 I3C_PID = 0x001122334455
@@ -35,6 +39,7 @@ async def reset_dut(dut):
     dut.core_status_i.value = 0
     dut.dyn_addr_i.value = 0
     dut.dyn_addr_valid_i.value = 0
+    dut.irq_evt_i.value = 0
 
     await Timer(10, unit="ns")
     dut.rst_ni.value = 0
@@ -353,3 +358,140 @@ async def test_register_state_protected_across_rejected_writes(dut):
 
     rd_data, err = await apb_read(dut, REG_CTRL)
     assert err == 0 and rd_data == 0xCAFEF00D, "Register readback incorrect after the error sequence"
+
+
+# ==============================================================================
+# Interrupt registers (INT_STATUS @0x30 W1C, INT_ENABLE @0x34 R/W) and irq_o
+# ==============================================================================
+async def pulse_evt(dut, mask):
+    """Drive a single-cycle event pulse and let status/irq flops settle."""
+    dut.irq_evt_i.value = mask
+    await RisingEdge(dut.clk_i)
+    dut.irq_evt_i.value = 0
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+
+
+@cocotb.test()
+async def test_irq_reset_defaults(dut):
+    """INT_STATUS / INT_ENABLE reset to 0 and irq_o is low."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
+    await reset_dut(dut)
+
+    assert dut.irq_o.value == 0, "irq_o should be low after reset"
+    rd, err = await apb_read(dut, REG_INT_STATUS)
+    assert err == 0 and rd == 0, "INT_STATUS reset value/err wrong"
+    rd, err = await apb_read(dut, REG_INT_ENABLE)
+    assert err == 0 and rd == 0, "INT_ENABLE reset value/err wrong"
+
+
+@cocotb.test()
+async def test_irq_status_set_and_w1c(dut):
+    """Events set sticky status bits; only written 1s clear them."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
+    await reset_dut(dut)
+
+    await pulse_evt(dut, (1 << 3) | (1 << 5))
+    rd, err = await apb_read(dut, REG_INT_STATUS)
+    assert err == 0
+    assert rd == ((1 << 3) | (1 << 5)), f"status bits not latched: {hex(rd)}"
+    assert dut.irq_o.value == 0, "irq_o must stay low while INT_ENABLE == 0"
+
+    # Writing 0 must not clear anything
+    err = await apb_write(dut, REG_INT_STATUS, 0)
+    assert err == 0, "INT_STATUS must be writable (W1C), not read-only"
+    rd, _ = await apb_read(dut, REG_INT_STATUS)
+    assert rd == ((1 << 3) | (1 << 5)), "writing 0 cleared status bits"
+
+    # Clear bit 3 only
+    await apb_write(dut, REG_INT_STATUS, 1 << 3)
+    rd, _ = await apb_read(dut, REG_INT_STATUS)
+    assert rd == (1 << 5), f"W1C of bit 3 wrong result: {hex(rd)}"
+
+    await apb_write(dut, REG_INT_STATUS, 1 << 5)
+    rd, _ = await apb_read(dut, REG_INT_STATUS)
+    assert rd == 0, "W1C of bit 5 did not clear it"
+
+
+@cocotb.test()
+async def test_irq_enable_masking(dut):
+    """irq_o = |(status & enable): level, masked per bit."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
+    await reset_dut(dut)
+
+    err = await apb_write(dut, REG_INT_ENABLE, 1 << 3)
+    assert err == 0
+    rd, _ = await apb_read(dut, REG_INT_ENABLE)
+    assert rd == (1 << 3), "INT_ENABLE readback mismatch"
+
+    await pulse_evt(dut, 1 << 5)           # masked event
+    assert dut.irq_o.value == 0, "masked event must not raise irq_o"
+
+    await pulse_evt(dut, 1 << 3)           # enabled event
+    assert dut.irq_o.value == 1, "enabled event did not raise irq_o"
+
+    await apb_write(dut, REG_INT_STATUS, 1 << 3)
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    assert dut.irq_o.value == 0, "irq_o did not drop after clearing the enabled bit"
+
+    # Enabling a bit that is already pending raises irq_o (level semantics)
+    await apb_write(dut, REG_INT_ENABLE, (1 << 3) | (1 << 5))
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    assert dut.irq_o.value == 1, "pending + newly enabled bit must raise irq_o"
+
+    await apb_write(dut, REG_INT_ENABLE, 0)
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    assert dut.irq_o.value == 0, "disabling all bits must drop irq_o"
+
+    # Only the NUM_IRQ_EVT low bits are implemented
+    await apb_write(dut, REG_INT_ENABLE, 0xFFFFFFFF)
+    rd, _ = await apb_read(dut, REG_INT_ENABLE)
+    assert rd == IRQ_MASK, f"INT_ENABLE upper bits should read 0, got {hex(rd)}"
+
+
+@cocotb.test()
+async def test_irq_event_wins_over_clear(dut):
+    """An event arriving in the same cycle as a W1C of that bit must not be lost."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
+    await reset_dut(dut)
+
+    await pulse_evt(dut, 1 << 2)           # bit 2 pending
+
+    # Access phase of the W1C write coincides with a new event on bit 2
+    dut.paddr_i.value = REG_INT_STATUS
+    dut.pwrite_i.value = 1
+    dut.pwdata_i.value = 1 << 2
+    dut.psel_i.value = 1
+    dut.penable_i.value = 1
+    dut.irq_evt_i.value = 1 << 2
+    await RisingEdge(dut.clk_i)
+    dut.psel_i.value = 0
+    dut.penable_i.value = 0
+    dut.pwrite_i.value = 0
+    dut.irq_evt_i.value = 0
+    await RisingEdge(dut.clk_i)
+
+    rd, _ = await apb_read(dut, REG_INT_STATUS)
+    assert rd == (1 << 2), "simultaneous event was lost by the W1C"
+
+
+@cocotb.test()
+async def test_irq_register_address_map(dut):
+    """New registers decode without error; neighbours stay out of bounds."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
+    await reset_dut(dut)
+
+    assert await apb_write(dut, REG_INT_ENABLE, 0x1) == 0
+    assert await apb_write(dut, REG_INT_STATUS, 0x0) == 0
+    _, err = await apb_read(dut, REG_INT_STATUS)
+    assert err == 0
+    _, err = await apb_read(dut, 0x38)
+    assert err == 1, "0x38 must be out of bounds"
+    _, err = await apb_read(dut, 0x2C)
+    assert err == 1, "0x2C must be out of bounds in the core register block"
+    _, err = await apb_read(dut, 0x1C)
+    assert err == 1, "0x1C must remain out of bounds"
+    assert await apb_write(dut, 0x31, 0x1) == 1, "unaligned INT_STATUS address must error"
