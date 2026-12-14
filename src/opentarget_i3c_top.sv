@@ -76,6 +76,9 @@ module opentarget_i3c_top #(
     output                      irq_o
 );
 
+    // Number of host interrupt event sources (see irq_evt below / INT_STATUS bit map)
+    localparam NUM_IRQ_EVT = 12;
+
     //------------------------------------------------------------------------
     // Internal Wiring Declarations
     //------------------------------------------------------------------------
@@ -115,8 +118,29 @@ module opentarget_i3c_top #(
     reg         evt_ibi_enabled;
     reg         evt_hj_enabled;
     
-    // Map internal APB interrupts or IBI status to standard IRQ pin
-    assign irq_o = core_status[0]; // flag 0 triggers IRQ
+    // DAA / interrupt-event wiring
+    wire        rstdaa_valid, entdaa_valid;
+    wire        ccc_unrecognized, ccc_retry_exhausted;
+    wire        fsm_daa_done, fsm_tx_underrun, fsm_hdr_entry;
+    wire        ibi_done_w, ibi_arb_lost, rx_fifo_full;
+
+    // Interrupt event vector -> INT_STATUS bits (each is a 1-cycle pulse in clk_i)
+    wire [NUM_IRQ_EVT-1:0] irq_evt;
+    assign irq_evt = {
+        ccc_retry_exhausted,                // [11] GET CCC answered with data still pending
+        ccc_unrecognized,                   // [10] unsupported CCC received
+        fsm_hdr_entry,                      // [9]  HDR entry seen, target went silent
+        bus_stop_det,                       // [8]  STOP (transfer boundary)
+        (enec_valid | disec_valid),         // [7]  ENEC/DISEC applied
+        rstdaa_valid,                       // [6]  RSTDAA: dynamic address cleared
+        fsm_daa_done,                       // [5]  ENTDAA: dynamic address assigned
+        ibi_arb_lost,                       // [4]  IBI / Hot-Join NACKed or arbitration lost
+        ibi_done_w,                         // [3]  IBI fully sent and ACKed
+        fsm_tx_underrun,                    // [2]  private read with empty TX FIFO
+        (fsm_rx_valid & rx_fifo_full),      // [1]  RX FIFO overflow (byte dropped)
+        fsm_rx_valid                        // [0]  private write byte pushed to RX FIFO
+    };
+    assign host_ibi_done_o = ibi_done_w;
 
     //------------------------------------------------------------------------
     // Hardware Event Enable/Disable State (Controlled by ENEC/DISEC CCCs)
@@ -146,6 +170,7 @@ module opentarget_i3c_top #(
     i3c_apb_regs #(
         .APB_ADDR_WIDTH (APB_ADDR_WIDTH),
         .APB_DATA_WIDTH (APB_DATA_WIDTH),
+        .NUM_IRQ_EVT    (NUM_IRQ_EVT),
         .I3C_PID        (I3C_PID),
         .I3C_BCR        (I3C_BCR),
         .I3C_DCR        (I3C_DCR)
@@ -165,7 +190,9 @@ module opentarget_i3c_top #(
         .static_addr_valid_o (static_addr_vld),
         .core_status_i       (core_status),
         .dyn_addr_i          (dyn_addr),
-        .dyn_addr_valid_i    (dyn_addr_vld)
+        .dyn_addr_valid_i    (dyn_addr_vld),
+        .irq_evt_i           (irq_evt),
+        .irq_o               (irq_o)
     );
 
     // 2. Physical Layer Frontend (Glitch Filter & Pad Control)
@@ -250,7 +277,15 @@ module opentarget_i3c_top #(
         .ibi_fsm_grant_o    (ibi_grant),
         .ibi_fsm_ack_o      (ibi_ack),
         .ibi_fsm_nack_o     (ibi_nack),
-        .ibi_fsm_byte_req_o (ibi_byte_req)
+        .ibi_fsm_byte_req_o (ibi_byte_req),
+
+        // ENTDAA / RSTDAA and event strobes
+        .entdaa_valid_i     (entdaa_valid),
+        .rstdaa_i           (rstdaa_valid),
+        .daa_id_i           ({I3C_PID, I3C_BCR, I3C_DCR}),
+        .daa_done_o         (fsm_daa_done),
+        .tx_underrun_o      (fsm_tx_underrun),
+        .hdr_entry_o        (fsm_hdr_entry)
     );
 
     // 5. Common Command Code (CCC) Decoder
@@ -279,7 +314,8 @@ module opentarget_i3c_top #(
         .enec_mask_o        (enec_mask),
         .disec_valid_o      (disec_valid),
         .disec_mask_o       (disec_mask),
-        .rstdaa_valid_o     (), // Unused at top level, handled inside APB logic if needed
+        .rstdaa_valid_o     (rstdaa_valid),
+        .entdaa_valid_o     (entdaa_valid),
         .rstact_valid_o     (),
         .rstact_data_o      (),
         .setmwl_valid_o     (),
@@ -294,9 +330,9 @@ module opentarget_i3c_top #(
         
         // Handshakes
         .ccc_active_o       (),
-        .ccc_unrecognized_o (),
+        .ccc_unrecognized_o (ccc_unrecognized),
         .nack_req_o         (ccc_nack_req),
-        .retry_exhausted_o  ()
+        .retry_exhausted_o  (ccc_retry_exhausted)
     );
 
     // 6. In-Band Interrupt & Hot-Join Controller
@@ -338,8 +374,8 @@ module opentarget_i3c_top #(
         .prn_pending_o     (),
         .hj_pending_o      (hj_pending_int),
         .ibi_pending_o     (ibi_pending_int),
-        .arb_lost_o        (),
-        .ibi_done_o        (host_ibi_done_o),
+        .arb_lost_o        (ibi_arb_lost),
+        .ibi_done_o        (ibi_done_w),
         .ibi_done_src_o    ()
     );
 
@@ -372,7 +408,7 @@ module opentarget_i3c_top #(
         .wr_rst_n        (rst_ni),
         .wr_en           (fsm_rx_valid),
         .wr_data         (fsm_rx_data),
-        .wr_full         (), // FSM should monitor this to stretch clock, omitted for simplicity
+        .wr_full         (rx_fifo_full), // Feeds the RX-overflow interrupt event
         .wr_almost_full  (),
         
         .rd_clk          (host_clk_i),

@@ -45,10 +45,11 @@ module spi_opentarget_i3c_macro (
     //------------------------------------------------------------------------
     // Address Decoding
     //------------------------------------------------------------------------
-    // Base core registers occupy 0x00 to 0x1F. 
+    // Base core registers occupy 0x00 to 0x1F (+ interrupt regs at 0x30/0x34). 
     // Wrapper/FIFO extensions occupy 0x20 and above.
     wire sel_i3c_core, sel_tx_fifo, sel_rx_fifo, sel_ibi_ctrl, sel_sys_cfg;
-    assign sel_i3c_core = (paddr_w <  8'h20);
+    // Core space also owns the interrupt registers (INT_STATUS 0x30, INT_ENABLE 0x34).
+    assign sel_i3c_core = (paddr_w <  8'h20) || (paddr_w == 8'h30) || (paddr_w == 8'h34);
     assign sel_tx_fifo  = (paddr_w == 8'h20);
     assign sel_rx_fifo  = (paddr_w == 8'h24);
     assign sel_ibi_ctrl = (paddr_w == 8'h28);

@@ -124,6 +124,31 @@ class MacLayerBfm:
             self.dut.scl_i.value = 0
             #await self.delay() # HOLD TIME
 
+    async def daa_id_phase(self, other_ids=()):
+        """ENTDAA 64-bit ID phase. The Controller releases SDA; the bus is the
+        wired-AND of the DUT (tx_en/tx_data) and any simulated other targets.
+        Returns the 64-bit value seen on the bus (MSB first)."""
+        others = [{'id': i, 'active': True} for i in other_ids]
+        bus = 0
+        for n in range(63, -1, -1):
+            await Timer(100, unit="ns")   # let the DUT react to the SCL fall
+            tx_en = int(self.dut.tx_en_o.value) if self.dut.tx_en_o.value.is_resolvable else 0
+            tx_data = int(self.dut.tx_data_o.value) if self.dut.tx_data_o.value.is_resolvable else 1
+            t_low = (tx_en == 1 and tx_data == 0)
+            o_low = any(o['active'] and not ((o['id'] >> n) & 1) for o in others)
+            actual = 0 if (t_low or o_low) else 1
+            self.dut.sda_i.value = actual
+            for o in others:
+                if o['active'] and ((o['id'] >> n) & 1) and actual == 0:
+                    o['active'] = False
+            bus = (bus << 1) | actual
+            await Timer(self.half_period - 100, unit="ns")
+            self.dut.scl_i.value = 1
+            await self.delay()
+            self.dut.scl_i.value = 0
+        await self.delay()   # HOLD TIME after the last ID bit
+        return bus
+
 
 async def init_cluster(dut, assign_da=True):
     dut.rst_ni.value = 1
@@ -759,3 +784,204 @@ async def test_ccc_unrecognized_opcode(dut):
 #    """Dummy test to ensure Verilator flushes coverage buffers before exit."""
 #    await Timer(100, unit="ns")
 #    dut._log.info("MAC-Layer Cluster simulation complete. Flushing coverage.")
+
+
+
+# ==============================================================================
+# ENTDAA (Dynamic Address Assignment)
+# ==============================================================================
+DAA_ID = (0x0123456789AB << 16) | (0x11 << 8) | 0x22   # {PID, BCR, DCR} wired in tb_mac_cluster
+
+
+def daa_byte(da, bad_parity=False):
+    """{DA[6:0], odd-parity bit}: the 8 transmitted bits contain an odd number of 1s."""
+    par = 1 - (bin(da).count("1") & 1)
+    if bad_parity:
+        par ^= 1
+    return (da << 1) | par
+
+
+async def send_entdaa_ccc(dut, bfm):
+    """START, 7E/W, ENTDAA (0x07) + T-bit. Leaves SCL low, ready for the first Sr."""
+    entdaa_mon = cocotb.start_soon(with_timeout(RisingEdge(dut.u_ccc.entdaa_valid_o), 40, "us"))
+    await bfm.start()
+    await bfm.write_byte(0x7E << 1)
+    ack = await bfm.read_bit()
+    assert ack == 0, "Target must ACK 7E/W"
+    await bfm.write_byte(0x07)
+    await bfm.write_bit(0)
+    await entdaa_mon
+
+
+async def daa_round_header(bfm):
+    """Sr + 7E/R. Returns the ACK bit (0 = at least one target participates)."""
+    await bfm.repeated_start()
+    await bfm.write_byte((0x7E << 1) | 1)
+    return await bfm.read_bit()
+
+
+async def entdaa_assign(dut, bfm, da):
+    """Complete ENTDAA for the DUT as the only unassigned target, then STOP."""
+    await send_entdaa_ccc(dut, bfm)
+    assert await daa_round_header(bfm) == 0, "unassigned target must ACK 7E/R"
+    bus = await bfm.daa_id_phase()
+    assert bus == DAA_ID, f"ID on the bus {hex(bus)} != {hex(DAA_ID)}"
+    await bfm.write_byte(daa_byte(da))
+    assert await bfm.read_bit() == 0, "target must ACK a correctly-paritied DA"
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+
+
+@cocotb.test()
+async def test_entdaa_single_target(dut):
+    """Sole unassigned target wins arbitration, gets a DA, then ignores later rounds."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+
+    await send_entdaa_ccc(dut, bfm)
+    assert await daa_round_header(bfm) == 0, "unassigned target must ACK 7E/R"
+    assert dut.u_fsm.state.value == 8, "FSM should be in DAA_ARB after the ACK"
+
+    bus = await bfm.daa_id_phase()
+    assert bus == DAA_ID, f"ID on the bus {hex(bus)} != {hex(DAA_ID)}"
+
+    daa_mon = cocotb.start_soon(with_timeout(RisingEdge(dut.daa_done_o), 30, "us"))
+    await bfm.write_byte(daa_byte(0x2C))
+    assert await bfm.read_bit() == 0, "target must ACK the assigned address"
+    await daa_mon
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_vld_o.value == 1, "dyn_addr_vld_o not set after ENTDAA"
+    assert dut.dyn_addr_o.value == 0x2C, f"DA mismatch: {hex(int(dut.dyn_addr_o.value))}"
+
+    # A further round must find the target silent (it already owns a DA)
+    assert await daa_round_header(bfm) == 1, "assigned target must not ACK further rounds"
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.u_fsm.state.value == 0, "FSM did not return to IDLE on STOP"
+
+    # The new DA is now a valid private-transfer address
+    await bfm.start()
+    await bfm.write_byte(0x2C << 1)
+    assert await bfm.read_bit() == 0, "target must ACK its new dynamic address"
+    await bfm.write_byte(0xA5)
+    await bfm.write_bit(0)
+    await bfm.stop()
+
+
+@cocotb.test()
+async def test_entdaa_lose_then_win(dut):
+    """A lower ID wins round 1 (DUT silent), the DUT re-enters and wins round 2."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+    other = 0x0023456789AB1122          # differs from DAA_ID at bit 56 (other has 0)
+
+    await send_entdaa_ccc(dut, bfm)
+    assert await daa_round_header(bfm) == 0
+    bus = await bfm.daa_id_phase(other_ids=[other])
+    assert bus == other, f"wired-AND result {hex(bus)} should equal the lower ID"
+    assert dut.tx_en_o.value == 0, "DUT must stop driving after losing arbitration"
+    assert dut.u_fsm.state.value == 0xA, "DUT should wait in DAA_WAIT after losing"
+
+    # Controller assigns 0x10 to the other target: DUT must stay silent and unassigned
+    await bfm.write_byte(daa_byte(0x10))
+    assert await bfm.read_bit() == 1, "losing target must not ACK"
+    assert dut.dyn_addr_vld_o.value == 0
+
+    # Round 2: DUT is the only participant
+    assert await daa_round_header(bfm) == 0, "losing target must re-enter on the next Sr"
+    bus = await bfm.daa_id_phase()
+    assert bus == DAA_ID
+    await bfm.write_byte(daa_byte(0x2D))
+    assert await bfm.read_bit() == 0
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_vld_o.value == 1
+    assert dut.dyn_addr_o.value == 0x2D
+
+
+@cocotb.test()
+async def test_entdaa_bad_parity(dut):
+    """Wrong parity: no ACK, no DA latched, target stays unassigned and re-enters."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+
+    await send_entdaa_ccc(dut, bfm)
+    assert await daa_round_header(bfm) == 0
+    assert await bfm.daa_id_phase() == DAA_ID
+    await bfm.write_byte(daa_byte(0x2C, bad_parity=True))
+    assert await bfm.read_bit() == 1, "target must not ACK an address with bad parity"
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_vld_o.value == 0, "DA latched despite a parity error"
+
+    # Controller retries with correct parity
+    assert await daa_round_header(bfm) == 0, "target must still participate after a parity error"
+    assert await bfm.daa_id_phase() == DAA_ID
+    await bfm.write_byte(daa_byte(0x2C))
+    assert await bfm.read_bit() == 0
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_vld_o.value == 1 and dut.dyn_addr_o.value == 0x2C
+
+
+@cocotb.test()
+async def test_entdaa_ignored_when_assigned(dut):
+    """A target that already owns a DA must stay silent through ENTDAA rounds."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+
+    dut.u_fsm.dyn_addr_o.value = 0x5A
+    dut.u_fsm.dyn_addr_vld_o.value = 1
+    await ClockCycles(dut.clk_i, 3)
+
+    await send_entdaa_ccc(dut, bfm)
+    assert await daa_round_header(bfm) == 1, "assigned target must not ACK 7E/R in DAA"
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_o.value == 0x5A
+    assert dut.u_fsm.state.value == 0
+
+
+@cocotb.test()
+async def test_rstdaa_clears_da_then_reassign(dut):
+    """RSTDAA drops the DA; the target can then be assigned a new one."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+
+    await entdaa_assign(dut, bfm, 0x2C)
+    assert dut.dyn_addr_vld_o.value == 1
+
+    await bfm.start()
+    await bfm.write_byte(0x7E << 1)
+    await bfm.read_bit()
+    await bfm.write_byte(0x06)      # RSTDAA
+    await bfm.write_bit(0)
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.dyn_addr_vld_o.value == 0, "RSTDAA did not clear the dynamic address"
+    assert dut.dyn_addr_o.value == 0
+
+    await entdaa_assign(dut, bfm, 0x33)
+    assert dut.dyn_addr_vld_o.value == 1 and dut.dyn_addr_o.value == 0x33
+
+
+@cocotb.test()
+async def test_7e_read_without_entdaa_is_still_hdr(dut):
+    """7E/R outside an ENTDAA sequence keeps the old HDR-ignore behaviour."""
+    cocotb.start_soon(Clock(dut.clk_i, 20, unit="ns").start())
+    await init_cluster(dut, assign_da=False)
+    bfm = MacLayerBfm(dut)
+
+    hdr_mon = cocotb.start_soon(with_timeout(RisingEdge(dut.hdr_entry_o), 30, "us"))
+    await bfm.start()
+    await bfm.write_byte((0x7E << 1) | 1)
+    await bfm.read_bit()
+    await hdr_mon
+    assert dut.u_fsm.state.value == 7, "7E/R without ENTDAA must enter HDR_IGNORE"
+    await bfm.stop()
+    await ClockCycles(dut.clk_i, 5)
+    assert dut.u_fsm.state.value == 0

@@ -10,6 +10,7 @@
 module i3c_apb_regs #(
     parameter APB_ADDR_WIDTH = 8,   // 8-bit address space (256 bytes)
     parameter APB_DATA_WIDTH = 32,  // 32-bit standard APB data width
+    parameter NUM_IRQ_EVT    = 12,  // Number of interrupt event sources (<= APB_DATA_WIDTH)
     
     // MIPI I3C Target Mandatory Characteristics 
     parameter [47:0] I3C_PID = 48'h00_11_22_33_44_55, // Provisional ID
@@ -37,7 +38,11 @@ module i3c_apb_regs #(
     // Status inputs from FSM
     input      [31:0]               core_status_i,   // Bus busy, error flags, IBI status
     input      [6:0]                dyn_addr_i,      // Dynamic Address assigned by Controller
-    input                           dyn_addr_valid_i // Indicates if DAA was successful
+    input                           dyn_addr_valid_i, // Indicates if DAA was successful
+
+    // Interrupt events (single-cycle pulses, clk_i domain) and interrupt output
+    input      [NUM_IRQ_EVT-1:0]    irq_evt_i,
+    output reg                      irq_o
 );
 
     //------------------------------------------------------------------------
@@ -50,6 +55,8 @@ module i3c_apb_regs #(
     localparam [APB_ADDR_WIDTH-1:0] REG_PID_LO      = 8'h10; // R/O: Lower 32-bits of PID
     localparam [APB_ADDR_WIDTH-1:0] REG_PID_HI      = 8'h14; // R/O: Upper 16-bits of PID
     localparam [APB_ADDR_WIDTH-1:0] REG_BCR_DCR     = 8'h18; // R/O: BCR [15:8] and DCR [7:0]
+    localparam [APB_ADDR_WIDTH-1:0] REG_INT_STATUS  = 8'h30; // R/W1C: sticky interrupt events
+    localparam [APB_ADDR_WIDTH-1:0] REG_INT_ENABLE  = 8'h34; // R/W: interrupt enable mask
 
     //------------------------------------------------------------------------
     // APB Write Logic 
@@ -81,6 +88,37 @@ module i3c_apb_regs #(
     end
 
     //------------------------------------------------------------------------
+    // Interrupt Status / Enable
+    //   INT_STATUS : bit set by the matching irq_evt_i pulse, cleared by writing 1.
+    //                A set in the same cycle as a clear wins (no lost events).
+    //   INT_ENABLE : masks INT_STATUS onto irq_o (level, registered).
+    //------------------------------------------------------------------------
+    reg [NUM_IRQ_EVT-1:0] int_status;
+    reg [NUM_IRQ_EVT-1:0] int_enable;
+
+    wire int_status_wr, int_enable_wr;
+    assign int_status_wr = apb_write_en && (paddr_i == REG_INT_STATUS);
+    assign int_enable_wr = apb_write_en && (paddr_i == REG_INT_ENABLE);
+
+    always @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni) begin
+            int_status <= {NUM_IRQ_EVT{1'b0}};
+            int_enable <= {NUM_IRQ_EVT{1'b0}};
+            irq_o      <= 1'b0;
+        end else begin
+            if (int_status_wr)
+                int_status <= (int_status & ~pwdata_i[NUM_IRQ_EVT-1:0]) | irq_evt_i;
+            else
+                int_status <= int_status | irq_evt_i;
+
+            if (int_enable_wr)
+                int_enable <= pwdata_i[NUM_IRQ_EVT-1:0];
+
+            irq_o <= |(int_status & int_enable);
+        end
+    end
+
+    //------------------------------------------------------------------------
     // APB Read Logic 
     //------------------------------------------------------------------------
     wire apb_read_en;
@@ -98,6 +136,8 @@ module i3c_apb_regs #(
                 REG_PID_LO:      prdata_o = I3C_PID[31:0];
                 REG_PID_HI:      prdata_o = {{APB_DATA_WIDTH-16{1'b0}}, I3C_PID[47:32]};
                 REG_BCR_DCR:     prdata_o = {{APB_DATA_WIDTH-16{1'b0}}, I3C_BCR, I3C_DCR};
+                REG_INT_STATUS:  prdata_o = {{(APB_DATA_WIDTH-NUM_IRQ_EVT){1'b0}}, int_status};
+                REG_INT_ENABLE:  prdata_o = {{(APB_DATA_WIDTH-NUM_IRQ_EVT){1'b0}}, int_enable};
                 default:         prdata_o = {APB_DATA_WIDTH{1'b0}};
             endcase
         end
@@ -116,9 +156,12 @@ module i3c_apb_regs #(
                 pready_o <= 1'b1;
                 
                 // Address boundary check for slave error generation
-                if (paddr_i > REG_BCR_DCR || (paddr_i[1:0] != 2'b00)) begin
+                if ((paddr_i[1:0] != 2'b00) ||
+                    !((paddr_i <= REG_BCR_DCR) ||
+                      (paddr_i == REG_INT_STATUS) || (paddr_i == REG_INT_ENABLE))) begin
                     pslverr_o <= 1'b1; // Error if out of bounds or unaligned
-                end else if (pwrite_i && (paddr_i == REG_STATUS || paddr_i >= REG_DYN_ADDR)) begin
+                end else if (pwrite_i && (paddr_i == REG_STATUS ||
+                                          (paddr_i >= REG_DYN_ADDR && paddr_i <= REG_BCR_DCR))) begin
                     pslverr_o <= 1'b1; // Error on write to Read-Only register
                 end else begin
                     pslverr_o <= 1'b0;

@@ -40,136 +40,170 @@ Removed 2 unused modules.
 Cleaned up 0 empty switches.
 
 3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 29 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:139$11 in module i3c_protocol_fsm.
-Marked 1 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:77$1 in module i3c_protocol_fsm.
+Marked 37 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:192$24 in module i3c_protocol_fsm.
+Marked 2 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:167$21 in module i3c_protocol_fsm.
+Marked 2 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:159$18 in module i3c_protocol_fsm.
+Marked 1 switch rules as full_case in process $proc$i3c_protocol_fsm.sv:87$1 in module i3c_protocol_fsm.
 Removed a total of 0 dead cases.
 
 3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 1 redundant assignment.
+Removed 5 redundant assignments.
 Promoted 0 assignments to connections.
 
 3.3.4. Executing PROC_INIT pass (extract init attributes).
 
 3.3.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:77$1'.
+Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:159$18'.
+Found async reset \rst_ni in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:87$1'.
 
 3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~48 debug messages>
+<suppressed ~65 debug messages>
 
 3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-     1/30: $0\load_tx_data[0:0]
-     2/30: $0\wait_tx_data[0:0]
-     3/30: $0\ibi_is_active[0:0]
-     4/30: $0\lost_arbitration[0:0]
-     5/30: $0\arbitrating_hj[0:0]
-     6/30: $0\arbitrating_ibi[0:0]
-     7/30: $0\ccc_is_cmd_phase[0:0]
-     8/30: $0\ccc_is_active[0:0]
-     9/30: $0\addr_matched[0:0]
-    10/30: $0\is_read_op[0:0]
-    11/30: $0\shift_reg[7:0]
-    12/30: $0\bit_cnt[3:0]
-    13/30: $0\state[3:0]
-    14/30: $0\ibi_fsm_byte_req_o[0:0]
-    15/30: $0\ibi_fsm_nack_o[0:0]
-    16/30: $0\ibi_fsm_ack_o[0:0]
-    17/30: $0\ibi_fsm_grant_o[0:0]
-    18/30: $0\ccc_tx_req_o[0:0]
-    19/30: $0\ccc_rnw_o[0:0]
-    20/30: $0\ccc_byte_valid_o[0:0]
-    21/30: $0\ccc_broadcast_o[0:0]
-    22/30: $0\ccc_cmd_phase_o[0:0]
-    23/30: $0\rx_valid_o[0:0]
-    24/30: $0\rx_data_o[7:0]
-    25/30: $0\tx_req_o[0:0]
-    26/30: $0\dyn_addr_vld_o[0:0]
-    27/30: $0\dyn_addr_o[6:0]
-    28/30: $0\tx_mode_pp_o[0:0]
-    29/30: $0\tx_data_o[0:0]
-    30/30: $0\tx_en_o[0:0]
-Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:77$1'.
+Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+     1/34: $0\hdr_entry_o[0:0]
+     2/34: $0\tx_underrun_o[0:0]
+     3/34: $0\daa_commit_q[0:0]
+     4/34: $0\daa_new_addr[6:0]
+     5/34: $0\daa_par_ok[0:0]
+     6/34: $0\daa_cnt[5:0]
+     7/34: $0\load_tx_data[0:0]
+     8/34: $0\wait_tx_data[0:0]
+     9/34: $0\ibi_is_active[0:0]
+    10/34: $0\lost_arbitration[0:0]
+    11/34: $0\arbitrating_hj[0:0]
+    12/34: $0\arbitrating_ibi[0:0]
+    13/34: $0\ccc_is_cmd_phase[0:0]
+    14/34: $0\ccc_is_active[0:0]
+    15/34: $0\addr_matched[0:0]
+    16/34: $0\is_read_op[0:0]
+    17/34: $0\shift_reg[7:0]
+    18/34: $0\bit_cnt[3:0]
+    19/34: $0\state[3:0]
+    20/34: $0\ibi_fsm_byte_req_o[0:0]
+    21/34: $0\ibi_fsm_nack_o[0:0]
+    22/34: $0\ibi_fsm_ack_o[0:0]
+    23/34: $0\ibi_fsm_grant_o[0:0]
+    24/34: $0\ccc_tx_req_o[0:0]
+    25/34: $0\ccc_rnw_o[0:0]
+    26/34: $0\ccc_byte_valid_o[0:0]
+    27/34: $0\ccc_broadcast_o[0:0]
+    28/34: $0\ccc_cmd_phase_o[0:0]
+    29/34: $0\rx_valid_o[0:0]
+    30/34: $0\rx_data_o[7:0]
+    31/34: $0\tx_req_o[0:0]
+    32/34: $0\tx_mode_pp_o[0:0]
+    33/34: $0\tx_data_o[0:0]
+    34/34: $0\tx_en_o[0:0]
+Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+     1/3: $0\daa_done_o[0:0]
+     2/3: $0\dyn_addr_vld_o[0:0]
+     3/3: $0\dyn_addr_o[6:0]
+Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:159$18'.
+     1/1: $0\daa_armed[0:0]
+Creating decoders for process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:87$1'.
      1/1: $0\scl_dly[0:0]
 
 3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\i3c_protocol_fsm.\tx_en_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$970' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\tx_data_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$975' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\tx_mode_pp_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$980' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\dyn_addr_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$985' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\dyn_addr_vld_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$990' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\tx_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$995' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\rx_data_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $dff cell `$procdff$1002' with positive edge clock.
-Creating register for signal `\i3c_protocol_fsm.\rx_valid_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1007' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_cmd_phase_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1012' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_broadcast_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1017' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_byte_valid_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1022' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_rnw_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1027' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_tx_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1032' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_grant_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1037' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_ack_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1042' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_nack_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1047' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_byte_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1052' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\state' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1057' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\bit_cnt' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1062' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\shift_reg' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1067' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\is_read_op' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1072' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\addr_matched' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1077' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_is_active' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1082' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ccc_is_cmd_phase' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1087' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\arbitrating_ibi' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1092' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\arbitrating_hj' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1097' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\lost_arbitration' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1102' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\ibi_is_active' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1107' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\wait_tx_data' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1112' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\load_tx_data' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-  created $adff cell `$procdff$1117' with positive edge clock and positive level reset.
-Creating register for signal `\i3c_protocol_fsm.\scl_dly' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:77$1'.
-  created $adff cell `$procdff$1122' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\tx_en_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1431' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\tx_data_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1436' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\tx_mode_pp_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1441' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\tx_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1446' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\rx_data_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $dff cell `$procdff$1453' with positive edge clock.
+Creating register for signal `\i3c_protocol_fsm.\rx_valid_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1458' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_cmd_phase_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1463' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_broadcast_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1468' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_byte_valid_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1473' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_rnw_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1478' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_tx_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1483' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_grant_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1488' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_ack_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1493' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_nack_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1498' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ibi_fsm_byte_req_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1503' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\tx_underrun_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1508' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\hdr_entry_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1513' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\state' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1518' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\bit_cnt' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1523' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\shift_reg' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1528' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\is_read_op' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1533' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\addr_matched' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1538' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_is_active' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1543' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ccc_is_cmd_phase' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1548' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\arbitrating_ibi' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1553' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\arbitrating_hj' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1558' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\lost_arbitration' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1563' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\ibi_is_active' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1568' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\wait_tx_data' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1573' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\load_tx_data' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1578' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_cnt' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1583' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_par_ok' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1588' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_new_addr' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1593' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_commit_q' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+  created $adff cell `$procdff$1598' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\dyn_addr_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+  created $adff cell `$procdff$1603' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\dyn_addr_vld_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+  created $adff cell `$procdff$1608' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_done_o' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+  created $adff cell `$procdff$1613' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\daa_armed' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:159$18'.
+  created $adff cell `$procdff$1618' with positive edge clock and positive level reset.
+Creating register for signal `\i3c_protocol_fsm.\scl_dly' using process `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:87$1'.
+  created $adff cell `$procdff$1623' with positive edge clock and positive level reset.
 
 3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 48 empty switches in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:139$11'.
-Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:77$1'.
-Cleaned up 48 empty switches.
+Found and cleaned up 61 empty switches in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:192$24'.
+Found and cleaned up 2 empty switches in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:167$21'.
+Found and cleaned up 2 empty switches in `\i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:159$18'.
+Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:159$18'.
+Removing empty process `i3c_protocol_fsm.$proc$i3c_protocol_fsm.sv:87$1'.
+Cleaned up 65 empty switches.
 
 3.3.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module i3c_protocol_fsm.
-<suppressed ~86 debug messages>
+<suppressed ~108 debug messages>
 
 3.4. Executing FUTURE pass.
 
@@ -178,8 +212,8 @@ Optimizing module i3c_protocol_fsm.
 
 3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \i3c_protocol_fsm..
-Removed 37 unused cells and 360 unused wires.
-<suppressed ~39 debug messages>
+Removed 47 unused cells and 498 unused wires.
+<suppressed ~49 debug messages>
 
 3.7. Executing CHECK pass (checking for obvious problems).
 Checking module i3c_protocol_fsm...
@@ -192,48 +226,48 @@ Optimizing module i3c_protocol_fsm.
 
 3.8.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\i3c_protocol_fsm'.
-Computing hashes of 438 cells of `\i3c_protocol_fsm'.
+Computing hashes of 616 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 363 cells of `\i3c_protocol_fsm'.
+Computing hashes of 513 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 357 cells of `\i3c_protocol_fsm'.
+Computing hashes of 507 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-<suppressed ~243 debug messages>
-Removed a total of 81 cells.
+<suppressed ~327 debug messages>
+Removed a total of 109 cells.
 
 3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \i3c_protocol_fsm..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $procmux$278: \ccc_is_active -> 1'0
-      Replacing known input bits on port A of cell $procmux$276: \ccc_is_active -> 1'1
-      Replacing known input bits on port A of cell $procmux$247: \ccc_is_cmd_phase -> 1'0
-      Replacing known input bits on port A of cell $procmux$140: \ibi_is_active -> 1'0
-      Replacing known input bits on port A of cell $procmux$138: \ibi_is_active -> 1'1
-      Replacing known input bits on port A of cell $procmux$87: \wait_tx_data -> 1'0
+      Replacing known input bits on port A of cell $procmux$493: \ccc_is_active -> 1'0
+      Replacing known input bits on port A of cell $procmux$491: \ccc_is_active -> 1'1
+      Replacing known input bits on port A of cell $procmux$456: \ccc_is_cmd_phase -> 1'0
+      Replacing known input bits on port A of cell $procmux$337: \ibi_is_active -> 1'0
+      Replacing known input bits on port A of cell $procmux$335: \ibi_is_active -> 1'1
+      Replacing known input bits on port A of cell $procmux$275: \wait_tx_data -> 1'0
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~331 debug messages>
+<suppressed ~495 debug messages>
 
 3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \i3c_protocol_fsm.
-    New ctrl vector for $pmux cell $procmux$440: { $procmux$958_CMP $procmux$949_CMP $procmux$785_CMP $procmux$936_CMP $procmux$931_CMP $procmux$916_CMP $auto$opt_reduce.cc:137:opt_pmux$1124 }
-    New ctrl vector for $pmux cell $procmux$912: { $procmux$958_CMP $procmux$949_CMP $procmux$936_CMP $procmux$931_CMP $procmux$916_CMP $auto$opt_reduce.cc:137:opt_pmux$1126 }
+    New ctrl vector for $pmux cell $procmux$697: { $procmux$1399_CMP $procmux$1390_CMP $procmux$1115_CMP $procmux$1365_CMP $procmux$1360_CMP $procmux$1345_CMP $procmux$1341_CMP $procmux$1332_CMP $auto$opt_reduce.cc:137:opt_pmux$1625 }
+    New ctrl vector for $pmux cell $procmux$1315: { $procmux$1399_CMP $procmux$1390_CMP $procmux$1365_CMP $procmux$1360_CMP $procmux$1345_CMP $procmux$1341_CMP $procmux$1332_CMP $auto$opt_reduce.cc:137:opt_pmux$1627 }
   Optimizing cells in module \i3c_protocol_fsm.
 Performed a total of 4 changes.
 
 3.8.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\i3c_protocol_fsm'.
-Computing hashes of 357 cells of `\i3c_protocol_fsm'.
+Computing hashes of 507 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 346 cells of `\i3c_protocol_fsm'.
+Computing hashes of 494 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-<suppressed ~33 debug messages>
-Removed a total of 11 cells.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
 
 3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \i3c_protocol_fsm..
-Removed 0 unused cells and 94 unused wires.
+Removed 0 unused cells and 124 unused wires.
 <suppressed ~1 debug messages>
 
 3.8.7. Executing OPT_EXPR pass (perform const folding).
@@ -247,29 +281,24 @@ Running muxtree optimizer on module \i3c_protocol_fsm..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~328 debug messages>
+<suppressed ~493 debug messages>
 
 3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \i3c_protocol_fsm.
-    New ctrl vector for $pmux cell $procmux$391: { $procmux$127_CMP $auto$opt_reduce.cc:137:opt_pmux$1128 $procmux$252_CMP $procmux$360_CMP $procmux$106_CMP }
-    New ctrl vector for $pmux cell $procmux$827: { $procmux$181_CMP $procmux$127_CMP $procmux$360_CMP $auto$opt_reduce.cc:137:opt_pmux$1130 }
-    New ctrl vector for $pmux cell $procmux$359: { $auto$opt_reduce.cc:137:opt_pmux$1132 $procmux$360_CMP }
+    New ctrl vector for $pmux cell $procmux$1173: { $eq$i3c_protocol_fsm.sv:156$10_Y $procmux$1217_CMP $procmux$1189_CMP $auto$opt_reduce.cc:137:opt_pmux$1629 $procmux$1180_CMP $procmux$1174_CMP }
+    New ctrl vector for $pmux cell $procmux$618: { $procmux$1217_CMP $auto$opt_reduce.cc:137:opt_pmux$1631 $procmux$1054_CMP $procmux$1189_CMP $procmux$1136_CMP $procmux$1180_CMP $procmux$1174_CMP }
+    New ctrl vector for $pmux cell $procmux$574: { $procmux$1189_CMP $auto$opt_reduce.cc:137:opt_pmux$1633 }
   Optimizing cells in module \i3c_protocol_fsm.
 Performed a total of 3 changes.
 
 3.8.11. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\i3c_protocol_fsm'.
-Computing hashes of 349 cells of `\i3c_protocol_fsm'.
+Computing hashes of 497 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 348 cells of `\i3c_protocol_fsm'.
-Finding duplicate cells in `\i3c_protocol_fsm'.
-<suppressed ~3 debug messages>
-Removed a total of 1 cells.
+Removed a total of 0 cells.
 
 3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \i3c_protocol_fsm..
-Removed 0 unused cells and 1 unused wires.
-<suppressed ~1 debug messages>
 
 3.8.13. Executing OPT_EXPR pass (perform const folding).
 Optimizing module i3c_protocol_fsm.
@@ -282,7 +311,7 @@ Running muxtree optimizer on module \i3c_protocol_fsm..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~325 debug messages>
+<suppressed ~489 debug messages>
 
 3.8.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \i3c_protocol_fsm.
@@ -290,7 +319,7 @@ Performed a total of 0 changes.
 
 3.8.17. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\i3c_protocol_fsm'.
-Computing hashes of 348 cells of `\i3c_protocol_fsm'.
+Computing hashes of 497 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
 Removed a total of 0 cells.
 
@@ -303,63 +332,60 @@ Optimizing module i3c_protocol_fsm.
 3.8.20. Finished fast OPT passes. (There is nothing left to do.)
 
 3.9. Executing WREDUCE pass (reducing word size of cells).
-Removed top 29 bits (of 32) from port A of cell i3c_protocol_fsm.$sub$i3c_protocol_fsm.sv:248$20 ($sub).
-Removed top 27 bits (of 32) from port Y of cell i3c_protocol_fsm.$sub$i3c_protocol_fsm.sv:248$20 ($sub).
-Removed top 27 bits (of 32) from port B of cell i3c_protocol_fsm.$shiftx$i3c_protocol_fsm.sv:248$21 ($shiftx).
-Removed top 3 bits (of 4) from port B of cell i3c_protocol_fsm.$add$i3c_protocol_fsm.sv:441$63 ($add).
-Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$eq$i3c_protocol_fsm.sv:443$64 ($eq).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$379 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$381 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$385 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$387 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$410 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$413 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$416 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$420 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$422 ($mux).
-Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$425 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$444 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$446 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$450 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$452 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$483 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$486 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$489 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$493 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$495 ($mux).
-Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$498 ($mux).
-Removed top 2 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$785_CMP0 ($eq).
-Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$913_CMP0 ($eq).
-Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$916_CMP0 ($eq).
-Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$931_CMP0 ($eq).
-Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$936_CMP0 ($eq).
-Removed top 2 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$949_CMP0 ($eq).
-Removed top 3 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$958_CMP0 ($eq).
-Removed top 27 bits (of 32) from port B of cell i3c_protocol_fsm.$shiftx$i3c_protocol_fsm.sv:246$19 ($shiftx).
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$387_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$385_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$416_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$381_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$379_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$413_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$444_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$446_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$450_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$410_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$452_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$420_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$483_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$486_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$489_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$422_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$493_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$495_Y.
-Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$498_Y.
-Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$425_Y.
+Removed top 29 bits (of 32) from port A of cell i3c_protocol_fsm.$sub$i3c_protocol_fsm.sv:315$37 ($sub).
+Removed top 27 bits (of 32) from port Y of cell i3c_protocol_fsm.$sub$i3c_protocol_fsm.sv:315$37 ($sub).
+Removed top 27 bits (of 32) from port B of cell i3c_protocol_fsm.$shiftx$i3c_protocol_fsm.sv:315$38 ($shiftx).
+Removed top 5 bits (of 6) from port B of cell i3c_protocol_fsm.$add$i3c_protocol_fsm.sv:599$99 ($add).
+Removed top 3 bits (of 4) from port B of cell i3c_protocol_fsm.$add$i3c_protocol_fsm.sv:612$102 ($add).
+Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$eq$i3c_protocol_fsm.sv:613$103 ($eq).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$634 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$636 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$640 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$642 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$664 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$667 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$670 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$673 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$677 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$679 ($mux).
+Removed top 3 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$682 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$726 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$728 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$732 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$734 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$765 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$768 ($mux).
+Removed top 1 bits (of 4) from mux cell i3c_protocol_fsm.$procmux$778 ($mux).
+Removed top 2 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1115_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1342_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1345_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1360_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1365_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1390_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell i3c_protocol_fsm.$procmux$1399_CMP0 ($eq).
+Removed top 27 bits (of 32) from port B of cell i3c_protocol_fsm.$shiftx$i3c_protocol_fsm.sv:313$36 ($shiftx).
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$664_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$667_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$670_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$673_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$677_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$679_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$682_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$642_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$640_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$636_Y.
+Removed top 3 bits (of 4) from wire i3c_protocol_fsm.$procmux$634_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$726_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$728_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$732_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$734_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$765_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$768_Y.
+Removed top 1 bits (of 4) from wire i3c_protocol_fsm.$procmux$778_Y.
 
 3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \i3c_protocol_fsm..
-Removed 0 unused cells and 20 unused wires.
+Removed 0 unused cells and 18 unused wires.
 <suppressed ~1 debug messages>
 
 3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
@@ -371,24 +397,26 @@ Optimizing module i3c_protocol_fsm.
 
 3.12.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\i3c_protocol_fsm'.
-Computing hashes of 348 cells of `\i3c_protocol_fsm'.
+Computing hashes of 497 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 344 cells of `\i3c_protocol_fsm'.
+Computing hashes of 493 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 342 cells of `\i3c_protocol_fsm'.
+Computing hashes of 491 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 340 cells of `\i3c_protocol_fsm'.
+Computing hashes of 489 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 339 cells of `\i3c_protocol_fsm'.
+Computing hashes of 488 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-Computing hashes of 338 cells of `\i3c_protocol_fsm'.
+Computing hashes of 487 cells of `\i3c_protocol_fsm'.
 Finding duplicate cells in `\i3c_protocol_fsm'.
-<suppressed ~30 debug messages>
-Removed a total of 10 cells.
+Computing hashes of 486 cells of `\i3c_protocol_fsm'.
+Finding duplicate cells in `\i3c_protocol_fsm'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
 
 3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \i3c_protocol_fsm..
-Removed 0 unused cells and 10 unused wires.
+Removed 0 unused cells and 11 unused wires.
 <suppressed ~1 debug messages>
 
 3.12.4. Finished fast OPT passes.
@@ -401,26 +429,27 @@ Removed 0 unused cells and 10 unused wires.
 
         +----------Local Count, excluding submodules.
         | 
-      358 wires
-      764 wire bits
-       54 public wires
-      183 public wire bits
-       36 ports
-      138 port bits
-      338 cells
-        1   $add
-       30   $adff
+      509 wires
+     1150 wire bits
+       66 public wires
+      269 public wire bits
+       42 ports
+      207 port bits
+      486 cells
+        2   $add
+       38   $adff
         1   $dff
-       14   $eq
-       14   $logic_and
-        4   $logic_not
-        3   $logic_or
-      248   $mux
+       18   $eq
+       25   $logic_and
+        9   $logic_not
+        4   $logic_or
+      361   $mux
         3   $not
-       14   $pmux
-        3   $reduce_or
-        2   $shiftx
-        1   $sub
+       15   $pmux
+        4   $reduce_or
+        1   $reduce_xor
+        3   $shiftx
+        2   $sub
 
 3.15. Executing CHECK pass (checking for obvious problems).
 Checking module i3c_protocol_fsm...
@@ -441,6 +470,6 @@ Removed 0 unused modules.
 6. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: d6892baa10, time: 0.09s, user: 0.08s, system: 0.04s, MEM: 38.21 MB peak
+End of script. Logfile hash: 5767213b2b, time: 0.22s, user: 0.10s, system: 0.03s, MEM: 38.77 MB peak
 Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)
-Time spent: 19% 6x opt_clean (0 sec), 15% 7x opt_expr (0 sec), ...
+Time spent: 16% 6x opt_clean (0 sec), 14% 2x hierarchy (0 sec), ...

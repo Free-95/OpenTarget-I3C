@@ -66,7 +66,17 @@ module i3c_protocol_fsm #(
     output reg        ibi_fsm_grant_o,   // Bus is available, Target FSM attempting IBI/HJ request
     output reg        ibi_fsm_ack_o,     // Controller ACKed our request address
     output reg        ibi_fsm_nack_o,    // Controller NACKed / we lost arbitration
-    output reg        ibi_fsm_byte_req_o // FSM wants the next byte to shift out (MDB / payload)
+    output reg        ibi_fsm_byte_req_o, // FSM wants the next byte to shift out (MDB / payload)
+
+    // ENTDAA / Dynamic Address Assignment Interface
+    input             entdaa_valid_i,    // Pulse: ENTDAA (0x07) CCC decoded
+    input             rstdaa_i,          // Pulse: RSTDAA (0x06) CCC decoded
+    input      [63:0] daa_id_i,          // {PID[47:0], BCR[7:0], DCR[7:0]}
+    output reg        daa_done_o,        // Pulse: Dynamic Address assigned
+
+    // Event strobes (single cycle) for the host interrupt logic
+    output reg        tx_underrun_o,     // Controller read with empty TX FIFO
+    output reg        hdr_entry_o        // HDR entry seen (target goes silent)
 );
 
     //------------------------------------------------------------------------
@@ -94,7 +104,10 @@ module i3c_protocol_fsm #(
         TX_DATA       = 4'h4,  // Transmitting 8-bit data (Push-Pull)
         T_BIT_RX      = 4'h5,  // Receiving Transition Bit (End of Data)
         T_BIT_TX      = 4'h6,  // Transmitting Transition Bit
-        HDR_IGNORE    = 4'h7;  // Safely ignoring HDR traffic
+        HDR_IGNORE    = 4'h7,  // Safely ignoring HDR traffic
+        DAA_ARB       = 4'h8,  // ENTDAA: shifting out 64-bit ID, open-drain arbitration
+        DAA_ADDR      = 4'h9,  // ENTDAA: receiving assigned 7-bit address + parity
+        DAA_WAIT      = 4'hA;  // ENTDAA: lost / done, silent until Sr or STOP
 
     reg [3:0] state;
     
@@ -129,6 +142,46 @@ module i3c_protocol_fsm #(
         state               // [3:0]   Current FSM state
     };
     
+    //------------------------------------------------------------------------
+    // 2b. ENTDAA support: arming flag + Dynamic Address register
+    //------------------------------------------------------------------------
+    reg        daa_armed;      // ENTDAA CCC seen; 7E/R headers are DAA rounds until STOP
+    reg [5:0]  daa_cnt;        // ID bit index (0..63)
+    reg        daa_par_ok;     // Odd parity of received {DA, PAR} byte is correct
+    reg [6:0]  daa_new_addr;   // Address received from the Controller
+    reg        daa_commit_q;   // 1-cycle: latch daa_new_addr into dyn_addr_o
+
+    // Leave DAA context on any header that is not 7E/R (checked on the 8th header bit)
+    wire daa_disarm;
+    assign daa_disarm = (state == ADDR_HEADER) && scl_posedge && (bit_cnt == 4'd7) &&
+                        !((shift_reg[6:0] == I3C_BROADCAST_ADDR) && sda_i);
+
+    always @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni)                         daa_armed <= 1'b0;
+        else if (stop_det_i || daa_disarm)   daa_armed <= 1'b0;
+        else if (entdaa_valid_i)             daa_armed <= 1'b1;
+    end
+
+    // The Dynamic Address register lives outside the STOP/START priority chain so a
+    // RSTDAA pulse arriving next to a STOP/Sr is never lost.
+    always @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni) begin
+            dyn_addr_o     <= 7'h00;
+            dyn_addr_vld_o <= 1'b0;
+            daa_done_o     <= 1'b0;
+        end else begin
+            daa_done_o <= 1'b0;
+            if (rstdaa_i) begin
+                dyn_addr_o     <= 7'h00;
+                dyn_addr_vld_o <= 1'b0;
+            end else if (daa_commit_q) begin
+                dyn_addr_o     <= daa_new_addr;
+                dyn_addr_vld_o <= 1'b1;
+                daa_done_o     <= 1'b1;
+            end
+        end
+    end
+
     // Sink unused APB control inputs to prevent linter warnings
     wire _unused_ctrl;
     assign _unused_ctrl = &core_ctrl_i;
@@ -150,8 +203,12 @@ module i3c_protocol_fsm #(
             tx_mode_pp_o   <= 1'b0;
             rx_valid_o     <= 1'b0;
             tx_req_o       <= 1'b0;
-            dyn_addr_o     <= 7'h00;
-            dyn_addr_vld_o <= 1'b0;
+            daa_cnt        <= 6'd0;
+            daa_par_ok     <= 1'b0;
+            daa_new_addr   <= 7'h00;
+            daa_commit_q   <= 1'b0;
+            tx_underrun_o  <= 1'b0;
+            hdr_entry_o    <= 1'b0;
             
             ccc_cmd_phase_o    <= 1'b0;
             ccc_broadcast_o    <= 1'b0;
@@ -184,6 +241,9 @@ module i3c_protocol_fsm #(
             ibi_is_active    <= 1'b0;
             wait_tx_data     <= 1'b0; 
             load_tx_data     <= 1'b0; 
+            daa_commit_q     <= 1'b0;
+            tx_underrun_o    <= 1'b0;
+            hdr_entry_o      <= 1'b0;
             
         end else if (start_det_i) begin
             // START or Repeated START initiates a new address header
@@ -192,13 +252,17 @@ module i3c_protocol_fsm #(
             tx_en_o        <= 1'b0;
             tx_mode_pp_o   <= 1'b0;
             addr_matched   <= 1'b0;
+            daa_commit_q   <= 1'b0;
+            tx_underrun_o  <= 1'b0;
+            hdr_entry_o    <= 1'b0;
             
-            // START or Repeated START triggers arbitration if we have a pending IBI or HJ
-            if (ibi_req_i) begin
+            // START or Repeated START triggers arbitration if we have a pending IBI or HJ.
+            // Suppressed inside an ENTDAA sequence: the next header is a 7E/R DAA round.
+            if (ibi_req_i && !daa_armed) begin
                 arbitrating_ibi <= 1'b1;
                 arbitrating_hj  <= 1'b0;
                 ibi_fsm_grant_o <= 1'b1; // Grant bus to IBI
-            end else if (hj_req_i) begin
+            end else if (hj_req_i && !daa_armed) begin
                 arbitrating_ibi <= 1'b0;
                 arbitrating_hj  <= 1'b1;
                 ibi_fsm_grant_o <= 1'b1; // Grant bus to HJ
@@ -221,6 +285,9 @@ module i3c_protocol_fsm #(
             ccc_byte_valid_o   <= 1'b0;
             ccc_tx_req_o       <= 1'b0;
             ibi_fsm_byte_req_o <= 1'b0;
+            daa_commit_q       <= 1'b0;
+            tx_underrun_o      <= 1'b0;
+            hdr_entry_o        <= 1'b0;
 
             // Advance the 1-cycle pipeline delay for IBI payloads
             if (wait_tx_data) begin
@@ -266,7 +333,11 @@ module i3c_protocol_fsm #(
                             is_read_op <= sda_i;
                             
                             // Address Match Logic
-                            if (shift_reg[6:0] == I3C_BROADCAST_ADDR ||
+                            if (daa_armed && shift_reg[6:0] == I3C_BROADCAST_ADDR && sda_i) begin
+                                // ENTDAA round header (7E/R): only unassigned targets participate;
+                                // a target that already owns a DA stays silent until Sr/STOP.
+                                addr_matched <= !dyn_addr_vld_o;
+                            end else if (shift_reg[6:0] == I3C_BROADCAST_ADDR ||
                                (dyn_addr_vld_o && shift_reg[6:0] == dyn_addr_o) ||
                                (static_addr_vld_i && shift_reg[6:0] == static_addr_i)) begin
                                 addr_matched <= 1'b1;
@@ -344,9 +415,19 @@ module i3c_protocol_fsm #(
                         end else if (!addr_matched) begin
                             state <= IDLE; // Not I3C address, go idle
                         
+                        end else if (daa_armed && shift_reg[7:1] == I3C_BROADCAST_ADDR && is_read_op) begin
+                            // ENTDAA round: start the 64-bit ID arbitration. The first ID bit is
+                            // driven on this falling edge (open-drain), right after the ACK clock.
+                            daa_cnt      <= 6'd0;
+                            tx_en_o      <= 1'b1;
+                            tx_data_o    <= daa_id_i[63];
+                            tx_mode_pp_o <= 1'b0;
+                            state        <= DAA_ARB;
+
                         end else if (shift_reg[7:1] == I3C_BROADCAST_ADDR && is_read_op) begin
                             // 7'h7E + Read = HDR Entry Command. HDR is not supported.
-                            state <= HDR_IGNORE; 
+                            state <= HDR_IGNORE;
+                            hdr_entry_o <= 1'b1; 
                         
                         end else if (is_read_op) begin
                             // Transition to TX Data in Push-Pull Mode
@@ -423,8 +504,9 @@ module i3c_protocol_fsm #(
                             shift_reg <= {ibi_tx_byte_i[6:0], 1'b0};
                         end else begin
                             if (tx_empty_i) begin
-                                state   <= IDLE;
-                                tx_en_o <= 1'b0;
+                                state         <= IDLE;
+                                tx_en_o       <= 1'b0;
+                                tx_underrun_o <= 1'b1;
                             end else begin
                                 tx_data_o <= tx_data_i[7];
                                 shift_reg <= {tx_data_i[6:0], 1'b0};
@@ -503,6 +585,59 @@ module i3c_protocol_fsm #(
                     tx_en_o <= 1'b0;
                 end
                 
+                // ENTDAA: drive {PID,BCR,DCR} MSB first, open-drain. Drive on SCL falling
+                // edge, compare on SCL rising edge; a 1 that reads back 0 means arbitration lost.
+                DAA_ARB: begin
+                    if (scl_posedge) begin
+                        if (tx_en_o && tx_data_o && !sda_i) begin
+                            tx_en_o <= 1'b0;
+                            state   <= DAA_WAIT;
+                        end else if (daa_cnt == 6'd63) begin
+                            bit_cnt <= 4'd0;
+                            state   <= DAA_ADDR;
+                        end else begin
+                            daa_cnt <= daa_cnt + 6'd1;
+                        end
+                    end else if (scl_negedge) begin
+                        tx_en_o      <= 1'b1;
+                        tx_data_o    <= daa_id_i[6'd63 - daa_cnt];
+                        tx_mode_pp_o <= 1'b0;
+                    end
+                end
+
+                // ENTDAA: Controller sends {DA[6:0], odd-parity}; ACK if parity is correct.
+                DAA_ADDR: begin
+                    if (scl_posedge) begin
+                        shift_reg <= {shift_reg[6:0], sda_i};
+                        bit_cnt   <= bit_cnt + 4'd1;
+                        if (bit_cnt == 4'd7) begin
+                            daa_new_addr <= shift_reg[6:0];
+                            daa_par_ok   <= ^{shift_reg[6:0], sda_i};
+                        end
+                    end else if (scl_negedge) begin
+                        if (bit_cnt == 4'd0) begin
+                            tx_en_o <= 1'b0;               // release the last ID bit
+                        end else if (bit_cnt == 4'd8) begin
+                            if (daa_par_ok) begin
+                                tx_en_o      <= 1'b1;      // ACK the assigned address
+                                tx_data_o    <= 1'b0;
+                                tx_mode_pp_o <= 1'b0;
+                                daa_commit_q <= 1'b1;      // latch DA
+                            end
+                            bit_cnt <= 4'd9;
+                        end else if (bit_cnt == 4'd9) begin
+                            tx_en_o <= 1'b0;
+                            bit_cnt <= 4'd0;
+                            state   <= DAA_WAIT;
+                        end
+                    end
+                end
+
+                // ENTDAA: silent until the next Sr (new round) or STOP
+                DAA_WAIT: begin
+                    tx_en_o <= 1'b0;
+                end
+
                 default: state <= IDLE;
             endcase
         end
