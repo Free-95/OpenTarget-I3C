@@ -265,6 +265,6 @@ The integration-ready Layout Database file for Chipathon is present in `integrat
 
     <img src="docs/pg_connectivity.png" alt="VDD VSS Connectivity">
 
-4. **Final GDS layout** (`PR Boundry` disabled for better visibility)
+4. **Final GDS layout**
 
     <img src="docs/full_gds_view.png" alt="Final GDS layout">
