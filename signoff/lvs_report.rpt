@@ -1,1179 +1,1735 @@
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__fillcap_64 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__fillcap_64 is a placeholder, treated as a black box.
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (16)                             |nfet_05v0 (16)                             
+pfet_05v0 (16)                             |pfet_05v0 (16)                             
+Number of devices: 32                      |Number of devices: 32                      
+Number of nets: 36                         |Number of nets: 36                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 4 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__fillcap_64 and gf180mcu_fd_sc_mcu7t5v0__fillcap_64 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nor2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nor2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor2_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (2)                              |pfet_05v0 (2)                              
+nfet_05v0 (2)                              |nfet_05v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor2_1 
 -------------------------------------------|-------------------------------------------
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+A1                                         |A1                                         
+VNW                                        |VNW                                        
+ZN                                         |ZN                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nor2_1 and gf180mcu_fd_sc_mcu7t5v0__nor2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai21_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai21_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai21_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai21_ 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-B                                          |B                                          
-A2                                         |A2                                         
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+B                                          |B                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai21_1 and gf180mcu_fd_sc_mcu7t5v0__oai21_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__fillcap_8 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__fillcap_8 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (2)                              |pfet_05v0 (2)                              
+nfet_05v0 (2)                              |nfet_05v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 4 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__fillcap_8 and gf180mcu_fd_sc_mcu7t5v0__fillcap_8 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nor3_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nor3_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor3_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor3_1 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A3                                         |A3                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
+ZN                                         |ZN                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nor3_1 and gf180mcu_fd_sc_mcu7t5v0__nor3_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dffq_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dffq_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffq_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffq_1 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (12)                             |nfet_05v0 (12)                             
+pfet_05v0 (12)                             |pfet_05v0 (12)                             
+Number of devices: 24                      |Number of devices: 24                      
+Number of nets: 19                         |Number of nets: 19                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffq_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffq_1 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-Q                                          |Q                                          
-CLK                                        |CLK                                        
-VSS                                        |VSS                                        
-D                                          |D                                          
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+CLK                                        |CLK                                        
+D                                          |D                                          
+Q                                          |Q                                          
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dffq_1 and gf180mcu_fd_sc_mcu7t5v0__dffq_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__fillcap_16 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__fillcap_16 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 4 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__fillcap_16 and gf180mcu_fd_sc_mcu7t5v0__fillcap_16 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__fillcap_4 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__fillcap_4 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (1)                              |nfet_05v0 (1)                              
+pfet_05v0 (1)                              |pfet_05v0 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__fillcap_4 and gf180mcu_fd_sc_mcu7t5v0__fillcap_4 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai211_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai211_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai211 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai211 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai211 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai211 
 -------------------------------------------|-------------------------------------------
-B                                          |B                                          
-C                                          |C                                          
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+VDD                                        |VDD                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+B                                          |B                                          
+C                                          |C                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai211_1 and gf180mcu_fd_sc_mcu7t5v0__oai211_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__fillcap_32 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__fillcap_32 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (8)                              |pfet_05v0 (8)                              
+nfet_05v0 (8)                              |nfet_05v0 (8)                              
+Number of devices: 16                      |Number of devices: 16                      
+Number of nets: 20                         |Number of nets: 20                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 4 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__fillca |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__fillca 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__fillcap_32 and gf180mcu_fd_sc_mcu7t5v0__fillcap_32 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffrnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffrnq 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (14)                             |nfet_05v0 (14)                             
+pfet_05v0 (14)                             |pfet_05v0 (14)                             
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 20                         |Number of nets: 20                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffrnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffrnq 
 -------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+RN                                         |RN                                         
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+CLK                                        |CLK                                        
 D                                          |D                                          
 Q                                          |Q                                          
-RN                                         |RN                                         
 VSS                                        |VSS                                        
-CLK                                        |CLK                                        
-VDD                                        |VDD                                        
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 and gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__buf_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__buf_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_2  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_2  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3->2)                           |pfet_05v0 (3->2)                           
+nfet_05v0 (3->2)                           |nfet_05v0 (3->2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_2  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_2  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
+VPW                                        |VPW                                        
+Z                                          |Z                                          
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_2 and gf180mcu_fd_sc_mcu7t5v0__buf_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_4 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__buf_4 (0):  Merged 8 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_4 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__buf_4 (1):  Merged 8 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_4  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_4  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (6->2)                           |pfet_05v0 (6->2)                           
+nfet_05v0 (6->2)                           |nfet_05v0 (6->2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_4  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_4  
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
 I                                          |I                                          
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_4 and gf180mcu_fd_sc_mcu7t5v0__buf_4 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 (0):  Merged 19 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 (1):  Merged 19 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (11->2)                          |nfet_05v0 (11->2)                          
+pfet_05v0 (12->2)                          |pfet_05v0 (12->2)                          
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
-VSS                                        |VSS                                        
-VDD                                        |VDD                                        
 I                                          |I                                          
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_8 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__mux2_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__mux2_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__mux2_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__mux2_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__mux2_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__mux2_2 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (7->6)                           |pfet_05v0 (7->6)                           
+nfet_05v0 (7->6)                           |nfet_05v0 (7->6)                           
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__mux2_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__mux2_2 
 -------------------------------------------|-------------------------------------------
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 S                                          |S                                          
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 Z                                          |Z                                          
-I0                                         |I0                                         
 I1                                         |I1                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+I0                                         |I0                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__mux2_2 and gf180mcu_fd_sc_mcu7t5v0__mux2_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__aoi22_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__aoi22_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi22_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi22_ 
 -------------------------------------------|-------------------------------------------
-B1                                         |B1                                         
 B2                                         |B2                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
+B1                                         |B1                                         
 A1                                         |A1                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
+VDD                                        |VDD                                        
 VPW                                        |VPW                                        
+ZN                                         |ZN                                         
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__aoi22_1 and gf180mcu_fd_sc_mcu7t5v0__aoi22_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__or3_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__or3_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or3_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or3_1  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or3_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or3_1  
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A1                                         |A1                                         
+A3                                         |A3                                         
+A2                                         |A2                                         
+Z                                          |Z                                          
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__or3_1 and gf180mcu_fd_sc_mcu7t5v0__or3_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai31_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai31_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai31_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai31_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai31_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai31_ 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 ZN                                         |ZN                                         
 B                                          |B                                          
 A1                                         |A1                                         
 A2                                         |A2                                         
-VSS                                        |VSS                                        
 A3                                         |A3                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai31_1 and gf180mcu_fd_sc_mcu7t5v0__oai31_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai221_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai221_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai221 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai221 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai221 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai221 
 -------------------------------------------|-------------------------------------------
+VPW                                        |VPW                                        
+ZN                                         |ZN                                         
+VNW                                        |VNW                                        
+VSS                                        |VSS                                        
+B2                                         |B2                                         
 B1                                         |B1                                         
 C                                          |C                                          
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
 A2                                         |A2                                         
-B2                                         |B2                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+A1                                         |A1                                         
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai221_1 and gf180mcu_fd_sc_mcu7t5v0__oai221_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3->2)                           |pfet_05v0 (3->2)                           
+nfet_05v0 (3->2)                           |nfet_05v0 (3->2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
 VSS                                        |VSS                                        
-VDD                                        |VDD                                        
 I                                          |I                                          
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkinv_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkinv_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (1)                              |nfet_05v0 (1)                              
+pfet_05v0 (1)                              |pfet_05v0 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-I                                          |I                                          
-ZN                                         |ZN                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkinv_1 and gf180mcu_fd_sc_mcu7t5v0__clkinv_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nand3_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nand3_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand3_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand3_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand3_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand3_ 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+A3                                         |A3                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
+ZN                                         |ZN                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nand3_1 and gf180mcu_fd_sc_mcu7t5v0__nand3_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nand2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nand2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand2_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (2)                              |pfet_05v0 (2)                              
+nfet_05v0 (2)                              |nfet_05v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand2_ 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+A1                                         |A1                                         
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+ZN                                         |ZN                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nand2_1 and gf180mcu_fd_sc_mcu7t5v0__nand2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__inv_4 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__inv_4 (0):  Merged 6 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__inv_4 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__inv_4 (1):  Merged 6 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_4  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_4  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4->1)                           |pfet_05v0 (4->1)                           
+nfet_05v0 (4->1)                           |nfet_05v0 (4->1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_4  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_4  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-I                                          |I                                          
+VPW                                        |VPW                                        
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__inv_4 and gf180mcu_fd_sc_mcu7t5v0__inv_4 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__tiel is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__tiel is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__tiel   |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__tiel   
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (1)                              |nfet_05v0 (1)                              
+pfet_05v0 (1)                              |pfet_05v0 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__tiel   |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__tiel   
 -------------------------------------------|-------------------------------------------
-ZN                                         |ZN                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
+ZN                                         |ZN                                         
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__tiel and gf180mcu_fd_sc_mcu7t5v0__tiel are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (2)                              |pfet_05v0 (2)                              
+nfet_05v0 (2)                              |nfet_05v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
+VPW                                        |VPW                                        
+Z                                          |Z                                          
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__aoi21_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__aoi21_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi21_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi21_ 
 -------------------------------------------|-------------------------------------------
-B                                          |B                                          
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A2                                         |A2                                         
+VSS                                        |VSS                                        
+A1                                         |A1                                         
+B                                          |B                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__aoi21_1 and gf180mcu_fd_sc_mcu7t5v0__aoi21_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__xnor2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__xnor2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xnor2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xnor2_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xnor2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xnor2_ 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+ZN                                         |ZN                                         
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__xnor2_1 and gf180mcu_fd_sc_mcu7t5v0__xnor2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__aoi211_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__aoi211_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi211 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi211 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi211 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi211 
 -------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+VSS                                        |VSS                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
 B                                          |B                                          
 C                                          |C                                          
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__aoi211_1 and gf180mcu_fd_sc_mcu7t5v0__aoi211_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dlyb_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dlyb_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dlyb_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dlyb_1 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (6)                              |nfet_05v0 (6)                              
+pfet_05v0 (6)                              |pfet_05v0 (6)                              
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dlyb_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dlyb_1 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-I                                          |I                                          
 VSS                                        |VSS                                        
-Z                                          |Z                                          
-VNW                                        |VNW                                        
+VDD                                        |VDD                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+I                                          |I                                          
+Z                                          |Z                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dlyb_1 and gf180mcu_fd_sc_mcu7t5v0__dlyb_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__mux4_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__mux4_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__mux4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__mux4_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (13)                             |pfet_05v0 (13)                             
+nfet_05v0 (13)                             |nfet_05v0 (13)                             
+Number of devices: 26                      |Number of devices: 26                      
+Number of nets: 20                         |Number of nets: 20                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__mux4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__mux4_1 
 -------------------------------------------|-------------------------------------------
+Z                                          |Z                                          
+I1                                         |I1                                         
+I3                                         |I3                                         
+I2                                         |I2                                         
 I0                                         |I0                                         
+S0                                         |S0                                         
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+S1                                         |S1                                         
 VSS                                        |VSS                                        
 VDD                                        |VDD                                        
-I2                                         |I2                                         
-I1                                         |I1                                         
-S0                                         |S0                                         
-I3                                         |I3                                         
-S1                                         |S1                                         
-Z                                          |Z                                          
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__mux4_1 and gf180mcu_fd_sc_mcu7t5v0__mux4_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__aoi221_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__aoi221_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi221 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi221 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi221 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi221 
 -------------------------------------------|-------------------------------------------
+VPW                                        |VPW                                        
+ZN                                         |ZN                                         
+VNW                                        |VNW                                        
 B2                                         |B2                                         
+B1                                         |B1                                         
 C                                          |C                                          
+A2                                         |A2                                         
+A1                                         |A1                                         
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-B1                                         |B1                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__aoi221_1 and gf180mcu_fd_sc_mcu7t5v0__aoi221_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_3 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__buf_3 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_3 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__buf_3 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_3  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_3  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4->2)                           |pfet_05v0 (4->2)                           
+nfet_05v0 (4->2)                           |nfet_05v0 (4->2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_3  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_3  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
+VPW                                        |VPW                                        
+Z                                          |Z                                          
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_3 and gf180mcu_fd_sc_mcu7t5v0__buf_3 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__and2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__and2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and2_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and2_1 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
 A1                                         |A1                                         
+VSS                                        |VSS                                        
 A2                                         |A2                                         
-VNW                                        |VNW                                        
+Z                                          |Z                                          
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__and2_1 and gf180mcu_fd_sc_mcu7t5v0__and2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_1  
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (2)                              |nfet_05v0 (2)                              
+pfet_05v0 (2)                              |pfet_05v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_1  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
+VPW                                        |VPW                                        
+Z                                          |Z                                          
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_1 and gf180mcu_fd_sc_mcu7t5v0__buf_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nor4_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nor4_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor4_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor4_1 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-A4                                         |A4                                         
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A4                                         |A4                                         
+A3                                         |A3                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nor4_1 and gf180mcu_fd_sc_mcu7t5v0__nor4_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__and4_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__and4_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and4_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and4_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and4_1 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-A4                                         |A4                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+A1                                         |A1                                         
+VSS                                        |VSS                                        
+A4                                         |A4                                         
+A3                                         |A3                                         
+A2                                         |A2                                         
+Z                                          |Z                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__and4_1 and gf180mcu_fd_sc_mcu7t5v0__and4_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__xor2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__xor2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xor2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xor2_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xor2_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xor2_1 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
+A1                                         |A1                                         
+Z                                          |Z                                          
+VDD                                        |VDD                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__xor2_1 and gf180mcu_fd_sc_mcu7t5v0__xor2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__aoi222_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__aoi222_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi222 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi222 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (6)                              |nfet_05v0 (6)                              
+pfet_05v0 (6)                              |pfet_05v0 (6)                              
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__aoi222 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__aoi222 
 -------------------------------------------|-------------------------------------------
+ZN                                         |ZN                                         
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 VSS                                        |VSS                                        
-VDD                                        |VDD                                        
 C2                                         |C2                                         
 C1                                         |C1                                         
-B2                                         |B2                                         
 B1                                         |B1                                         
+B2                                         |B2                                         
 A2                                         |A2                                         
 A1                                         |A1                                         
-ZN                                         |ZN                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__aoi222_1 and gf180mcu_fd_sc_mcu7t5v0__aoi222_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkinv_8 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkinv_8 (0):  Merged 14 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkinv_8 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkinv_8 (1):  Merged 14 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (8->1)                           |pfet_05v0 (8->1)                           
+nfet_05v0 (8->1)                           |nfet_05v0 (8->1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-I                                          |I                                          
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkinv_8 and gf180mcu_fd_sc_mcu7t5v0__clkinv_8 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__tieh is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__tieh is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__tieh   |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__tieh   
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (1)                              |pfet_05v0 (1)                              
+nfet_05v0 (1)                              |nfet_05v0 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__tieh   |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__tieh   
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+Z                                          |Z                                          
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__tieh and gf180mcu_fd_sc_mcu7t5v0__tieh are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nand4_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nand4_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand4_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand4_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand4_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand4_ 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-A4                                         |A4                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+A4                                         |A4                                         
+A2                                         |A2                                         
+A3                                         |A3                                         
+A1                                         |A1                                         
+ZN                                         |ZN                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nand4_1 and gf180mcu_fd_sc_mcu7t5v0__nand4_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__and3_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__and3_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and3_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__and3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__and3_1 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+A1                                         |A1                                         
+VSS                                        |VSS                                        
+A3                                         |A3                                         
+A2                                         |A2                                         
+Z                                          |Z                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__and3_1 and gf180mcu_fd_sc_mcu7t5v0__and3_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__or4_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__or4_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or4_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or4_1  
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or4_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or4_1  
 -------------------------------------------|-------------------------------------------
+A1                                         |A1                                         
 A3                                         |A3                                         
+A2                                         |A2                                         
 A4                                         |A4                                         
+Z                                          |Z                                          
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__or4_1 and gf180mcu_fd_sc_mcu7t5v0__or4_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai22_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__oai22_2 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai22_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__oai22_2 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai22_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (8)                              |pfet_05v0 (8)                              
+nfet_05v0 (8->4)                           |nfet_05v0 (8->4)                           
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 6 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai22_ 
 -------------------------------------------|-------------------------------------------
-B2                                         |B2                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-B1                                         |B1                                         
 VNW                                        |VNW                                        
+VSS                                        |VSS                                        
+B2                                         |B2                                         
+B1                                         |B1                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai22_2 and gf180mcu_fd_sc_mcu7t5v0__oai22_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffsnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffsnq 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (14)                             |nfet_05v0 (14)                             
+pfet_05v0 (14)                             |pfet_05v0 (14)                             
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 20                         |Number of nets: 20                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffsnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffsnq 
 -------------------------------------------|-------------------------------------------
-VSS                                        |VSS                                        
-CLK                                        |CLK                                        
 VDD                                        |VDD                                        
+SETN                                       |SETN                                       
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+CLK                                        |CLK                                        
 D                                          |D                                          
 Q                                          |Q                                          
-SETN                                       |SETN                                       
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 and gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 (0):  Merged 42 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 (1):  Merged 42 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (22->2)                          |nfet_05v0 (22->2)                          
+pfet_05v0 (24->2)                          |pfet_05v0 (24->2)                          
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__or2_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__or2_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or2_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or2_1  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3)                              |pfet_05v0 (3)                              
+nfet_05v0 (3)                              |nfet_05v0 (3)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__or2_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__or2_1  
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-Z                                          |Z                                          
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 A1                                         |A1                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__or2_1 and gf180mcu_fd_sc_mcu7t5v0__or2_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__inv_3 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__inv_3 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__inv_3 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__inv_3 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_3  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_3  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (3->1)                           |pfet_05v0 (3->1)                           
+nfet_05v0 (3->1)                           |nfet_05v0 (3->1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_3  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_3  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-I                                          |I                                          
+VPW                                        |VPW                                        
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__inv_3 and gf180mcu_fd_sc_mcu7t5v0__inv_3 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 (0):  Merged 7 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 (1):  Merged 7 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (6->2)                           |pfet_05v0 (6->2)                           
+nfet_05v0 (5->2)                           |nfet_05v0 (5->2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
 VSS                                        |VSS                                        
-VDD                                        |VDD                                        
 I                                          |I                                          
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_3 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nor2_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__nor2_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nor2_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__nor2_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor2_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor2_2 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+nfet_05v0 (4->2)                           |nfet_05v0 (4->2)                           
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 3 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor2_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor2_2 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
 VNW                                        |VNW                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nor2_2 and gf180mcu_fd_sc_mcu7t5v0__nor2_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__inv_8 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__inv_8 (0):  Merged 14 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__inv_8 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__inv_8 (1):  Merged 14 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_8  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_8  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (8->1)                           |pfet_05v0 (8->1)                           
+nfet_05v0 (8->1)                           |nfet_05v0 (8->1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_8  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_8  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-I                                          |I                                          
+VPW                                        |VPW                                        
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__inv_8 and gf180mcu_fd_sc_mcu7t5v0__inv_8 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkinv_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkinv_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkinv_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkinv_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (2->1)                           |nfet_05v0 (2->1)                           
+pfet_05v0 (2->1)                           |pfet_05v0 (2->1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkinv |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkinv 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-I                                          |I                                          
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkinv_2 and gf180mcu_fd_sc_mcu7t5v0__clkinv_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai32_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai32_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai32_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai32_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (5)                              |pfet_05v0 (5)                              
+nfet_05v0 (5)                              |nfet_05v0 (5)                              
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai32_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai32_ 
 -------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+A2                                         |A2                                         
 A3                                         |A3                                         
+A1                                         |A1                                         
 B1                                         |B1                                         
 B2                                         |B2                                         
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai32_1 and gf180mcu_fd_sc_mcu7t5v0__oai32_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffrnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffrnq 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (15->14)                         |nfet_05v0 (15->14)                         
+pfet_05v0 (15->14)                         |pfet_05v0 (15->14)                         
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 20                         |Number of nets: 20                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dffrnq |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dffrnq 
 -------------------------------------------|-------------------------------------------
-D                                          |D                                          
-Q                                          |Q                                          
 RN                                         |RN                                         
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-CLK                                        |CLK                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+CLK                                        |CLK                                        
+D                                          |D                                          
+Q                                          |Q                                          
+VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 and gf180mcu_fd_sc_mcu7t5v0__dffrnq_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai22_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai22_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai22_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+pfet_05v0 (4)                              |pfet_05v0 (4)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai22_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai22_ 
 -------------------------------------------|-------------------------------------------
-A2                                         |A2                                         
-B1                                         |B1                                         
-B2                                         |B2                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-ZN                                         |ZN                                         
+B2                                         |B2                                         
+B1                                         |B1                                         
 A1                                         |A1                                         
-VNW                                        |VNW                                        
+A2                                         |A2                                         
+VDD                                        |VDD                                        
 VPW                                        |VPW                                        
+ZN                                         |ZN                                         
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai22_1 and gf180mcu_fd_sc_mcu7t5v0__oai22_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai21_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__oai21_2 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai21_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__oai21_2 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai21_ 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (6->5)                           |pfet_05v0 (6->5)                           
+nfet_05v0 (6->3)                           |nfet_05v0 (6->3)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 3 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai21_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai21_ 
 -------------------------------------------|-------------------------------------------
-A2                                         |A2                                         
-ZN                                         |ZN                                         
-A1                                         |A1                                         
 VSS                                        |VSS                                        
 B                                          |B                                          
-VDD                                        |VDD                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+VDD                                        |VDD                                        
+ZN                                         |ZN                                         
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai21_2 and gf180mcu_fd_sc_mcu7t5v0__oai21_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nor4_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__nor4_2 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nor4_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__nor4_2 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor4_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor4_2 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (8->4)                           |nfet_05v0 (8->4)                           
+pfet_05v0 (8)                              |pfet_05v0 (8)                              
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 15                         |Number of nets: 15                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nor4_2 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nor4_2 
 -------------------------------------------|-------------------------------------------
+VNW                                        |VNW                                        
+VDD                                        |VDD                                        
+ZN                                         |ZN                                         
+A2                                         |A2                                         
 A3                                         |A3                                         
 A4                                         |A4                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-ZN                                         |ZN                                         
 A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nor4_2 and gf180mcu_fd_sc_mcu7t5v0__nor4_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__inv_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__inv_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_1  
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (1)                              |nfet_05v0 (1)                              
+pfet_05v0 (1)                              |pfet_05v0 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__inv_1  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__inv_1  
 -------------------------------------------|-------------------------------------------
 VSS                                        |VSS                                        
-I                                          |I                                          
+VPW                                        |VPW                                        
 VDD                                        |VDD                                        
 VNW                                        |VNW                                        
-VPW                                        |VPW                                        
-ZN                                         |(no matching pin)                          
+ZN                                         |ZN                                         
+I                                          |I                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__inv_1 and gf180mcu_fd_sc_mcu7t5v0__inv_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_8 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__buf_8 (0):  Merged 20 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_8 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__buf_8 (1):  Merged 20 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_8  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_8  
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (12->2)                          |pfet_05v0 (12->2)                          
+nfet_05v0 (12->2)                          |nfet_05v0 (12->2)                          
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_8  |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_8  
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
 I                                          |I                                          
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_8 and gf180mcu_fd_sc_mcu7t5v0__buf_8 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 (0):  Merged 31 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 (1):  Merged 31 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (17->2)                          |nfet_05v0 (17->2)                          
+pfet_05v0 (18->2)                          |pfet_05v0 (18->2)                          
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__clkbuf |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__clkbuf 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
 I                                          |I                                          
-VNW                                        |VNW                                        
+VSS                                        |VSS                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 and gf180mcu_fd_sc_mcu7t5v0__clkbuf_12 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__oai33_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__oai33_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai33_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai33_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (6)                              |nfet_05v0 (6)                              
+pfet_05v0 (6)                              |pfet_05v0 (6)                              
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__oai33_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__oai33_ 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-B1                                         |B1                                         
-B2                                         |B2                                         
-B3                                         |B3                                         
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
 ZN                                         |ZN                                         
+B2                                         |B2                                         
+B3                                         |B3                                         
+B1                                         |B1                                         
 A1                                         |A1                                         
+A3                                         |A3                                         
 A2                                         |A2                                         
-VNW                                        |VNW                                        
+VDD                                        |VDD                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__oai33_1 and gf180mcu_fd_sc_mcu7t5v0__oai33_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__dlyc_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__dlyc_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dlyc_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dlyc_1 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (10)                             |pfet_05v0 (10)                             
+nfet_05v0 (10)                             |nfet_05v0 (10)                             
+Number of devices: 20                      |Number of devices: 20                      
+Number of nets: 19                         |Number of nets: 19                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__dlyc_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__dlyc_1 
 -------------------------------------------|-------------------------------------------
+VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+I                                          |I                                          
 Z                                          |Z                                          
 VSS                                        |VSS                                        
-I                                          |I                                          
 VDD                                        |VDD                                        
-VNW                                        |VNW                                        
-VPW                                        |VPW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__dlyc_1 and gf180mcu_fd_sc_mcu7t5v0__dlyc_1 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nand4_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__nand4_2 (0):  Merged 4 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nand4_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__nand4_2 (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand4_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand4_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (8)                              |nfet_05v0 (8)                              
+pfet_05v0 (8->4)                           |pfet_05v0 (8->4)                           
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 15                         |Number of nets: 15                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand4_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand4_ 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-A4                                         |A4                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
 ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
+VDD                                        |VDD                                        
 VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+A2                                         |A2                                         
+A4                                         |A4                                         
+A3                                         |A3                                         
+A1                                         |A1                                         
+VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nand4_2 and gf180mcu_fd_sc_mcu7t5v0__nand4_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__buf_12 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__buf_12 (0):  Merged 32 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__buf_12 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__buf_12 (1):  Merged 32 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_12 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_12 
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (18->2)                          |pfet_05v0 (18->2)                          
+nfet_05v0 (18->2)                          |nfet_05v0 (18->2)                          
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__buf_12 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__buf_12 
 -------------------------------------------|-------------------------------------------
-Z                                          |Z                                          
 I                                          |I                                          
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+Z                                          |Z                                          
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__buf_12 and gf180mcu_fd_sc_mcu7t5v0__buf_12 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__nand2_2 is a black box; will not flatten Circuit 1
 Class gf180mcu_fd_sc_mcu7t5v0__nand2_2 (0):  Merged 2 parallel devices.
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__nand2_2 is a placeholder, treated as a black box.
+Class gf180mcu_fd_sc_mcu7t5v0__nand2_2 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand2_ 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (4)                              |nfet_05v0 (4)                              
+pfet_05v0 (4->2)                           |pfet_05v0 (4->2)                           
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 3 symmetries.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__nand2_ |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__nand2_ 
 -------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-ZN                                         |ZN                                         
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+ZN                                         |ZN                                         
+A2                                         |A2                                         
+A1                                         |A1                                         
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+VNW                                        |VNW                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__nand2_2 and gf180mcu_fd_sc_mcu7t5v0__nand2_2 are equivalent.
 
-Circuit 2 cell gf180mcu_fd_sc_mcu7t5v0__xor3_1 is a black box; will not flatten Circuit 1
-Warning: Equate pins:  cell gf180mcu_fd_sc_mcu7t5v0__xor3_1 is a placeholder, treated as a black box.
+Subcircuit summary:
+Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xor3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xor3_1 
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (10)                             |nfet_05v0 (10)                             
+pfet_05v0 (10)                             |pfet_05v0 (10)                             
+Number of devices: 20                      |Number of devices: 20                      
+Number of nets: 17                         |Number of nets: 17                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: gf180mcu_fd_sc_mcu7t5v0__xor3_1 |Circuit 2: gf180mcu_fd_sc_mcu7t5v0__xor3_1 
 -------------------------------------------|-------------------------------------------
-A3                                         |A3                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-Z                                          |Z                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-VNW                                        |VNW                                        
 VPW                                        |VPW                                        
+VNW                                        |VNW                                        
+VSS                                        |VSS                                        
+A2                                         |A2                                         
+A1                                         |A1                                         
+A3                                         |A3                                         
+Z                                          |Z                                          
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_fd_sc_mcu7t5v0__xor3_1 and gf180mcu_fd_sc_mcu7t5v0__xor3_1 are equivalent.

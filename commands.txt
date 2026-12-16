@@ -1,4 +1,4 @@
-# --- Formal Verification ---
+# ===== Formal Verification =====
 # Run formal verification with safety proofs
 sby -f formal/protocol_fsm.sby prove
 
@@ -9,7 +9,7 @@ sby -f formal/protocol_fsm.sby cover
 sby -f formal/protocol_fsm.sby
 
 
-# --- RTL-to-GDS Flow ---
+# ===== RTL-to-GDS Flow =====
 # Librelane Flow
 make librelane PDK_ROOT=/foss/pdks 2>&1 | tee build_signoff.log
 
@@ -17,18 +17,23 @@ make librelane PDK_ROOT=/foss/pdks 2>&1 | tee build_signoff.log
 klayout -b -r scripts/draw_power_pins.py
 
 
-# --- Signoff Checks ---
+# ===== Signoff Checks =====
 # Magic DRC
 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc < scripts/run_drc.tcl
 
 # KLayout DRC
-klayout -b -r $PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=integration/spi_opentarget_i3c_top.gds -rd report=../signoff/klayout_drc.lyrdb
+# (Command for KLayout versions below 0.30.9)
+klayout -b -r $PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$PWD/integration/spi_opentarget_i3c_top.gds -rd report=$PWD/signoff/klayout_drc.lyrdb -rd feol=true -rd beol=true -rd offgrid=true -rd conn_drc=true -rd metal_top=9K -rd metal_level=5LM -rd mim_option=B -rd run_mode=deep
 
+# (Command for KLayout versions 0.30.9+)
+klayout -b -r $PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$PWD/integration/spi_opentarget_i3c_top.gds -rd report=$PWD/signoff/klayout_drc.lyrdb -rd variant=gf180mcuD -rd decks=all,-density -rd run_mode=deep -rd workers=max
+  
 # SPICE Extraction
 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc < scripts/extract_spice.tcl
 
 # Netgen LVS
-netgen -batch lvs "integration/spi_opentarget_i3c_top_extracted.spice spi_opentarget_i3c_top" "integration/spi_opentarget_i3c_top.pnl.v spi_opentarget_i3c_top" $PDK_ROOT/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl signoff/lvs_report.rpt
+netgen -batch source scripts/run_lvs.tcl
 
 # Antenna Rule Checking
-magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc < scripts/run_antenna.tcl > signoff/antenna_report.rpt
+magic -dnull -noconsole -rcfile "$PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc" < scripts/run_antenna.tcl > signoff/antenna_report.rpt 2>&1
+

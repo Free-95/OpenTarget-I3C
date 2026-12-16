@@ -5,3 +5,5 @@ sim_build/
 img/
 *.lyrdb
 .ipynb_checkpoints/
+
+!klayout_drc.lyrdb
